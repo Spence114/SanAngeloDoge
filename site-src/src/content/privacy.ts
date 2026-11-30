@@ -143,6 +143,16 @@ export const RIGHTS_PREFACE = [
   "These rights set the limits before the next tool is bought, not after.",
 ];
 
+/** Callout shown with the Bill of Rights. The author's account of working with SAPD. */
+export const SAPD_CALLOUT = {
+  title: "Working with SAPD",
+  paras: [
+    "San Angelo's Police Chief and the department's technology team have heard these concerns and are working with us to find the best solutions. We talk regularly, and they are trying to do right by residents. <span class=\"unv\">They are reducing license plate cameras from 33 to 20</span> and revisiting contracts and agreements.",
+    "We are lucky to have them, and we are eager to work with them to make San Angelo a leader in privacy and security.",
+  ],
+  note: "From our regular conversations with SAPD. The camera count is in pink until it appears in a public document.",
+};
+
 /** The short version, in order of importance. */
 export const RIGHTS_TEN: Array<{ k: string; v: string }> = [
   { k: "No robot uses lethal force.", v: "A sworn officer, watching live, decides every less-lethal shot." },

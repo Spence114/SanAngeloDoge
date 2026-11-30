@@ -1461,3 +1461,5 @@ html.menu-open, html.menu-open body { overflow: hidden; }
   .lead-h { grid-template-columns: minmax(0, 1fr); }
   .ten b { font-size: 17px; }
 }
+.bor-sapd { max-width: 72ch; }
+.bor-sapd p:not(.note) { font-size: 16px; }

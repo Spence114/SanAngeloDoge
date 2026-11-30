@@ -19,6 +19,7 @@ import {
   RIGHTS_INTRO,
   RIGHTS_NOTE,
   RIGHTS_PREFACE,
+  SAPD_CALLOUT,
   SAPD_MEETINGS,
   STANCE,
   STANCE_AFTER,
@@ -65,6 +66,7 @@ export function privacyPage(ctx: Ctx): string {
 
   const rights = `<div class="bor bor-main">
     <div class="bor-pre">${RIGHTS_PREFACE.map((p) => `<p>${p}</p>`).join("")}</div>
+    <div class="aside-box sapd bor-sapd"><h3>${SAPD_CALLOUT.title}</h3>${SAPD_CALLOUT.paras.map((p) => `<p>${p}</p>`).join("")}<p class="note">${SAPD_CALLOUT.note}</p></div>
     <h3 class="sub-h">The ten that matter most</h3>
     ${tenList()}
     ${leadersBox(ctx)}
