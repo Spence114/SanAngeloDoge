@@ -99,9 +99,9 @@ export function homePage(ctx: Ctx): string {
       <div class="hero-acts">${anchorLink(ctx, "privacy", "rights", `Review the Bill of Rights ${ICON.arrow}`, "btn btn-lg")}${anchorLink(ctx, "privacy", "leaders", `Discuss it with your leaders ${ICON.arrow}`, "btn btn-lg btn-ghost")}</div>
     </div>
     <div class="rh-list">
-      <p class="tc-kick">The first five</p>
+      <p class="tc-kick">Five of the 32</p>
       ${tenList(5)}
-      ${anchorLink(ctx, "privacy", "rights", `See all ten ${ICON.arrow}`, "key-go")}
+      ${anchorLink(ctx, "privacy", "rights", `See all 32 rights ${ICON.arrow}`, "key-go")}
     </div>
   </div>
 </div></section>

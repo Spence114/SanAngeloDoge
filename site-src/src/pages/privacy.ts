@@ -28,7 +28,7 @@ import {
 import { bullets, chip, docs, facts, ICON, keyPoints, pageHead, prose, questions, section, timeline } from "../render/components.ts";
 import { anchorLink, type Ctx, rich } from "../render/html.ts";
 import { bottomLine, moreHead, nextStep } from "../render/guide.ts";
-import { leadersBox, tenList } from "../render/rights.ts";
+import { leadersBox } from "../render/rights.ts";
 
 export function privacyPage(ctx: Ctx): string {
   const sides = `<div class="split">
@@ -53,25 +53,30 @@ export function privacyPage(ctx: Ctx): string {
   </div>`;
 
   let n = 0;
-  const allRights = `<div class="bor">
-    <div class="bor-grid">${RIGHTS.map(
-      (g) => `<section class="bor-g" aria-label="${g.title}">
-        <h3>${g.title}</h3>
-        <p class="bor-lede">${g.lede}</p>
-        <ol class="bor-list">${g.rights.map((r) => `<li><span class="bor-n mono">${++n}</span><div><b>${r.k}.</b> ${r.v}</div></li>`).join("")}</ol>
-      </section>`,
-    ).join("")}</div>
-    <p class="bor-after"><b>School district.</b> ${RIGHTS_AFTER}</p>
-  </div>`;
+  const jump = `<nav class="bor-jump" aria-label="Groups of rights">${RIGHTS.map((g) => anchorLink(ctx, "privacy", g.id, `${g.title} <span class="mono">${g.rights.length}</span>`)).join("")}</nav>`;
+  const groups = RIGHTS.map(
+    (g) => `<section class="bor-sec" id="${g.id}" aria-labelledby="${g.id}-h">
+      <div class="bor-sec-h"><h3 id="${g.id}-h">${g.title}</h3><p class="bor-lede">${g.lede}</p></div>
+      <ol class="bor-rows">${g.rights
+        .map(
+          (r) => `<li><span class="bor-n mono">${++n}</span><div class="bor-r">
+            <h4>${r.k}</h4>
+            <p class="bor-rule">${r.v}</p>
+            <p class="bor-x"><span class="bor-xl">What this means</span>${rich(ctx, r.x)}</p>
+          </div></li>`,
+        )
+        .join("")}</ol>
+    </section>`,
+  ).join("");
 
   const rights = `<div class="bor bor-main">
     <div class="bor-pre">${RIGHTS_PREFACE.map((p) => `<p>${p}</p>`).join("")}</div>
     <div class="aside-box sapd bor-sapd"><h3>${SAPD_CALLOUT.title}</h3>${SAPD_CALLOUT.paras.map((p) => `<p>${p}</p>`).join("")}<p class="note">${SAPD_CALLOUT.note}</p></div>
-    <h3 class="sub-h">The ten that matter most</h3>
-    ${tenList()}
-    ${leadersBox(ctx)}
     <p class="bor-intro">${RIGHTS_INTRO}</p>
-    <details class="bor-all"><summary><span>Read all ${n} rights</span>${ICON.chev}</summary>${allRights}</details>
+    ${jump}
+    ${groups}
+    <p class="bor-after"><b>School district.</b> ${RIGHTS_AFTER}</p>
+    ${leadersBox(ctx)}
     <p class="note">${RIGHTS_NOTE}</p>
   </div>`;
 
