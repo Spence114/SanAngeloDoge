@@ -134,30 +134,83 @@ export interface RightsGroup {
   rights: Array<{ k: string; v: string }>;
 }
 
+/** Preface shown above the rights. Our opinion, labeled as a proposal. */
+export const RIGHTS_PREFACE = [
+  "Technology can make San Angelo safer. A drone can reach a scene before an officer does. A camera can find a stolen car or a missing child. A robot can go through a door so a person does not have to. Officers and city workers are hard to hire and expensive to keep, and good tools let a small force cover a growing city. We support that.",
+  "But a tool that protects an officer must never cost a citizen a right. The Constitution does not shrink because the equipment got better. Every tool the City or County buys should leave residents as free as they were before it arrived.",
+  "So the rule is simple. Government may use technology to do what it could already lawfully do, faster and safer. It may not use technology to do what the Constitution forbids it to do by hand. Where a warrant is required, a warrant is still required, whether the search is made by an officer, a camera, a drone, or a computer. With a warrant from a judge, police can use these tools. Without one, they cannot turn them on residents.",
+  "A few lines hold no matter what: no robot uses lethal force, no software predicts who will commit a crime, no machine makes decisions about people, and no one sells residents' data. No warrant changes those.",
+  "These rights set the limits before the next tool is bought, not after.",
+];
+
+/** The short version, in order of importance. */
+export const RIGHTS_TEN: Array<{ k: string; v: string }> = [
+  { k: "No robot uses lethal force.", v: "A sworn officer, watching live, decides every less-lethal shot." },
+  { k: "No predictive policing.", v: "No software flags a person as likely to commit a crime." },
+  { k: "No robot patrols.", v: "Robots and drones go to a call and come back. They do not roam on their own." },
+  { k: "No seeing into your home without a warrant.", v: "That covers thermal cameras, radar, and other sensors. Drone cameras record only at the scene, not on the way." },
+  { k: "No tracking your phone without a warrant.", v: "That covers Bluetooth, Wi-Fi, and cell signals, and location data bought from marketing companies." },
+  { k: "No watching your social media without a warrant.", v: "Lawful posts are not a reason to be watched." },
+  { k: "No face recognition without a warrant.", v: "Not on City or County cameras, and not on recordings." },
+  { k: "Your data stays in San Angelo.", v: "Never sold, and never fed into outside databases without a public vote." },
+  { k: "A public vote before any new surveillance tool.", v: "Every approval expires after two years unless leaders vote again." },
+  { k: "A real person, cash, and paper, always.", v: "No one is shut out for not owning a smartphone." },
+];
+
 export const RIGHTS_INTRO =
-  "We propose that the City Council and the Commissioners Court each adopt a Technology Bill of Rights for residents. Technology changes faster than the law, so these rules set the limits before the next tool is bought, not after.";
+  "We propose that the City Council, the Commissioners Court, and the San Angelo ISD board each adopt these rights. The ten above come first. The full list has 32, in eight groups.";
 
 export const RIGHTS: RightsGroup[] = [
   {
     title: "People stay in charge",
-    lede: "Machines can help. People decide, and people speak for the government.",
+    lede: "Machines can help. People decide, and no machine takes a life.",
     rights: [
-      { k: "No autonomous robots", v: "No autonomous robots of any type. Every robot or drone the City or County uses is operated by a person or assisted by one in real time." },
+      { k: "No robot uses lethal force", v: "No robot or drone used by the City or County carries or uses lethal force. A less-lethal tool, such as a taser or pepper ball, may be used only when a sworn officer, watching live, decides to fire it each time. Every use is logged and reported to the City Council or Commissioners Court." },
+      { k: "No predictive policing", v: "No software that scores or flags individuals as likely to commit a crime." },
+      { k: "No robot patrols", v: "A robot or drone may fly or drive itself to a call and back. It never patrols, roams, or stands watch in public places on its own." },
       { k: "A person makes the call", v: "No AI makes the final decision on a resident's fine, permit, benefit, or arrest. A named person decides, and residents can appeal to a person." },
+      { k: "Off switch", v: "Every robot, drone, and automated system has an off switch and a manual fallback that a person can use if the software fails or is taken over." },
       { k: "Real people only", v: "No City or County communication uses synthetic or AI-generated people or voices in video, photos, or audio. Only real people speak for the City or County in an official capacity." },
       { k: "AI is labeled", v: "Any chatbot, phone line, or form run by AI says so up front. Records and police reports drafted with AI are labeled and signed by the person responsible." },
-      { k: "No predictive policing", v: "No software that scores or flags individuals as likely to commit a crime." },
+    ],
+  },
+  {
+    title: "Your home stays private",
+    lede: "What happens inside your home and yard is yours.",
+    rights: [
+      { k: "No seeing through walls", v: "No thermal camera, radar, or other sensor that can see into a home is aimed at one without a warrant. Fires, search and rescue, and threats to life are the exceptions, and each use is logged." },
+      { k: "Cameras off on the way", v: "Drones and robots record only at the scene of a call. The live view a pilot needs to fly safely is not stored, and no one flies over yards for routine work." },
+      { k: "No listening devices", v: "No microphones that record conversations in public places." },
+    ],
+  },
+  {
+    title: "Your phone and movements are yours",
+    lede: "Where you go is your business unless a judge says otherwise.",
+    rights: [
+      { k: "No phone tracking", v: "No tracking phones by their Bluetooth, Wi-Fi, or cell signals without a warrant, including with devices that imitate a cell tower." },
+      { k: "No buying around a warrant", v: "The City and County do not buy or rent data about residents, such as phone location or app data, from data brokers or marketing companies." },
+      { k: "No live feed from private cameras", v: "Police do not tap into the cameras of residents or businesses live without the owner's consent each time, or a warrant." },
+    ],
+  },
+  {
+    title: "Your words stay free",
+    lede: "Speaking your mind online is not a reason to be watched.",
+    rights: [
+      { k: "No social media watching", v: "No monitoring of residents' lawful posts, keyword sweeps, profiles, or fake accounts without a warrant, or an investigation of a specific crime approved in writing by a supervisor and logged." },
+      { k: "No pressure on platforms", v: "Officials do not ask social media companies to take down residents' lawful speech." },
+      { k: "Officials can't block you", v: "Officials who use social media accounts for City or County business do not block residents for their views." },
     ],
   },
   {
     title: "Your data stays home",
     lede: "Data collected on residents belongs to the public and stays under local control.",
     rights: [
-      { k: "Stored in San Angelo", v: "Data the City and County collect on residents is stored within the city limits." },
       { k: "Never sold or shared", v: "Resident data is never sold, and never shared with vendors or other agencies without a warrant or court order, except where state or federal law requires it. No vendor may use it to train AI." },
+      { k: "No outside databases without a vote", v: "A public list of every federal, state, and private database or network the City or County sends data to or pulls data from. Joining a new one takes a public vote, and resident data is never sent in bulk without a warrant." },
+      { k: "Stored in San Angelo", v: "Data the City and County collect on residents is stored within the city limits." },
       { k: "Government owns its data", v: "Every technology contract gives the City or County full ownership of its data, the right to export it, and the right to have the vendor delete it. No lock-in." },
-      { k: "Collect less", v: "Collect only what a service needs, publish how long each kind of record is kept, and delete it on schedule." },
       { k: "Breach notice", v: "Residents are told within days when their data is exposed, and told what was exposed." },
+      { k: "Collect less", v: "Collect only what a service needs, publish how long each kind of record is kept, and delete it on schedule." },
     ],
   },
   {
@@ -166,7 +219,18 @@ export const RIGHTS: RightsGroup[] = [
     rights: [
       { k: "No face recognition", v: "No facial, voice, or gait recognition on City or County cameras or recordings without a warrant." },
       { k: "Vote before buying", v: "Any new surveillance tool needs a public hearing, a published use policy, and a vote of the City Council or Commissioners Court before it is bought." },
+      { k: "Approvals expire", v: "Every approval of a surveillance tool ends after two years unless the City Council or Commissioners Court votes again." },
+      { k: "No emotion reading", v: "No software that claims to read a person's emotions, intent, or honesty from their face, voice, or body." },
       { k: "Public inventory", v: "A public list of every surveillance tool: what it collects, what it costs, and how long its data is kept, with an annual audit report." },
+    ],
+  },
+  {
+    title: "Built to resist hacking",
+    lede: "A system someone else can take over can be turned against us.",
+    rights: [
+      { k: "Manual control", v: "Water, wastewater, 911, and traffic signals keep manual controls that work without software, and their control systems stay off the open internet." },
+      { k: "No backdoors", v: "No robot, drone, camera, or control system that its maker can reach into remotely without the City's permission, or that sends data overseas." },
+      { k: "Tested before trusted", v: "Every connected system passes an independent security test before it is bought and every year after, with a public summary." },
     ],
   },
   {
@@ -180,10 +244,36 @@ export const RIGHTS: RightsGroup[] = [
 ];
 
 export const RIGHTS_AFTER =
-  "We ask San Angelo ISD to adopt the same rules for student data and school cameras.";
+  "We ask San Angelo ISD to adopt the same rules for student data, school devices, and school cameras.";
 
 export const RIGHTS_NOTE =
-  "A proposal, not law. Each right would need a vote of the City Council or the Commissioners Court, and state law may limit how some of them can be written.";
+  "A proposal, not law. Each right would need a vote of the City Council, the Commissioners Court, or the school board. State law may limit how some can be written, especially rules about artificial intelligence, so a lawyer should word them before a vote.";
+
+/** Where residents take the Bill of Rights. Links checked Nov 30, 2026. */
+export const LEADERS = {
+  question: "Will you support a Technology Bill of Rights for San Angelo?",
+  council: "https://www.sanangelo.gov/council",
+  publicComment: "https://www.sanangelo.gov/PublicComment",
+  commissioners: "https://www.tomgreencountytx.gov/page/cc.CommissionersHome",
+  schoolBoard: "https://meetings.boardbook.org/Public/Organization/899",
+};
+
+/** A prefilled email residents can send to any leader; they add the address. */
+export function leaderMailto(pageUrl: string): string {
+  const body = [
+    "Hello,",
+    "",
+    "I live in San Angelo. Will you support a Technology Bill of Rights for our city? Technology should help our officers and staff, but it should never reduce the rights of residents to do so.",
+    "",
+    "The ten that matter most to me:",
+    ...RIGHTS_TEN.map((r, i) => `${i + 1}. ${r.k}`),
+    "",
+    `The full proposal: ${pageUrl}`,
+    "",
+    "Thank you,",
+  ].join("\n");
+  return `mailto:?subject=${encodeURIComponent("A Technology Bill of Rights for San Angelo")}&body=${encodeURIComponent(body)}`;
+}
 
 /** The author's own account of meetings with SAPD; a disclosure, shown inside the opinion section. */
 export const SAPD_MEETINGS = [
@@ -200,6 +290,7 @@ export const PV_QUESTIONS: OpenQuestion[] = [
   { q: "Where are the cameras, and who chose the locations?" },
   { q: "How long is drone video kept, and does the drone record on its way to a call?" },
   { q: "What happens to the records if the contract ends?" },
+  { q: "May we see SAPD's drone use-of-force policy?", why: "State law requires every police agency that uses drones, which includes ground robots, to write one and file it with the Texas Commission on Law Enforcement." },
 ];
 
 export const PV_QUESTIONS_NOTE =
@@ -207,7 +298,7 @@ export const PV_QUESTIONS_NOTE =
 
 export const PV_TODO = [
   `<strong>Read SAPD's transparency portal</strong> for camera counts, retention, and sharing: ${L(S.flockPortal, "plate reader transparency portal")}.`,
-  "<strong>Back a local system.</strong> Tell your council member and county commissioner you support a City-owned plate camera system and the Technology Bill of Rights above.",
+  "<strong>Back a local system.</strong> Tell your council member and county commissioner you support a City-owned plate camera system and the Technology Bill of Rights.",
   `<strong>Speak at City Council</strong> during public comment. Agendas are posted on the City's ${L(S.civicclerk, "CivicClerk portal")}.`,
   "<strong>Get an alert</strong> when plate cameras or drones come back to council: [[alerts|sign up]].",
 ];

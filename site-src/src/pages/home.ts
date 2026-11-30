@@ -5,6 +5,7 @@ import { debtJump } from "../render/guide.ts";
 import { anchorLink, type Ctx, href, type Route, rich } from "../render/html.ts";
 import { GI, type IconName } from "../render/icons.ts";
 import { tiles } from "../render/tiles.ts";
+import { tenList } from "../render/rights.ts";
 
 interface Step {
   icon: IconName;
@@ -88,6 +89,22 @@ export function homePage(ctx: Ctx): string {
     <ol class="steps">${steps}</ol>
   </div>
 </section>
+
+<section class="sec rights-home" id="rights" aria-labelledby="rights-h"><div class="wrap sec-in">
+  <div class="rh-grid">
+    <div class="rh-copy">
+      <p class="keys-label">Our proposal</p>
+      <h2 id="rights-h" class="sp-h">A Technology Bill of Rights for San Angelo</h2>
+      <p class="rh-lede">Technology can protect our officers and do work that is hard to hire for. It should never cost residents their rights to do it. We propose 32 rights for the City, the County, and the school district. Read them, then talk with your leaders about them.</p>
+      <div class="hero-acts">${anchorLink(ctx, "privacy", "rights", `Review the Bill of Rights ${ICON.arrow}`, "btn btn-lg")}${anchorLink(ctx, "privacy", "leaders", `Discuss it with your leaders ${ICON.arrow}`, "btn btn-lg btn-ghost")}</div>
+    </div>
+    <div class="rh-list">
+      <p class="tc-kick">The first five</p>
+      ${tenList(5)}
+      ${anchorLink(ctx, "privacy", "rights", `See all ten ${ICON.arrow}`, "key-go")}
+    </div>
+  </div>
+</div></section>
 
 <section class="sec band" aria-labelledby="govs-h"><div class="wrap sec-in">
   <div class="sec-h"><div class="sec-t"><h2 id="govs-h">Look up a local government</h2><p>One page each, with its key numbers and what is missing from its records.</p></div></div>

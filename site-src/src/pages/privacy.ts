@@ -18,6 +18,7 @@ import {
   RIGHTS_AFTER,
   RIGHTS_INTRO,
   RIGHTS_NOTE,
+  RIGHTS_PREFACE,
   SAPD_MEETINGS,
   STANCE,
   STANCE_AFTER,
@@ -26,6 +27,7 @@ import {
 import { bullets, chip, docs, facts, ICON, keyPoints, pageHead, prose, questions, section, timeline } from "../render/components.ts";
 import { anchorLink, type Ctx, rich } from "../render/html.ts";
 import { bottomLine, moreHead, nextStep } from "../render/guide.ts";
+import { leadersBox, tenList } from "../render/rights.ts";
 
 export function privacyPage(ctx: Ctx): string {
   const sides = `<div class="split">
@@ -50,8 +52,7 @@ export function privacyPage(ctx: Ctx): string {
   </div>`;
 
   let n = 0;
-  const rights = `<div class="bor">
-    <p class="bor-intro">${RIGHTS_INTRO}</p>
+  const allRights = `<div class="bor">
     <div class="bor-grid">${RIGHTS.map(
       (g) => `<section class="bor-g" aria-label="${g.title}">
         <h3>${g.title}</h3>
@@ -60,6 +61,15 @@ export function privacyPage(ctx: Ctx): string {
       </section>`,
     ).join("")}</div>
     <p class="bor-after"><b>School district.</b> ${RIGHTS_AFTER}</p>
+  </div>`;
+
+  const rights = `<div class="bor bor-main">
+    <div class="bor-pre">${RIGHTS_PREFACE.map((p) => `<p>${p}</p>`).join("")}</div>
+    <h3 class="sub-h">The ten that matter most</h3>
+    ${tenList()}
+    ${leadersBox(ctx)}
+    <p class="bor-intro">${RIGHTS_INTRO}</p>
+    <details class="bor-all"><summary><span>Read all ${n} rights</span>${ICON.chev}</summary>${allRights}</details>
     <p class="note">${RIGHTS_NOTE}</p>
   </div>`;
 
@@ -76,12 +86,12 @@ ${keyPoints(ctx, [
   { kicker: "Our view", big: "Own it locally", text: "We support cameras the City owns, kept off the internet, and searched only for an APB or a warrant.", tone: "saisd", link: anchorLink(ctx, "privacy", "stand", `Where we stand ${ICON.arrow}`, "key-go") },
 ], "The short version", "In 2025 the City bought cameras that read every passing license plate, plus police drones. We support catching criminals. We believe the City should own the system, keep the data here, and search it only for an alert or a warrant.")}
 
+${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "Our proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights })}
+
 ${section({ id: "act", title: "What you can do", body: bullets(ctx, PV_TODO) })}
 
 ${moreHead()}
 ${section({ id: "stand", fold: true, title: "Where we stand", note: "Our opinion, labeled as such: a City-owned system, kept local.", body: stance })}
-
-${section({ id: "rights", fold: true, title: "A Technology Bill of Rights", note: "Our proposal: 15 rules for how the City and County use technology.", body: rights })}
 
 ${section({ id: "glance", fold: true, title: "What the City bought", note: "The contract, the vote, who pays, and how many cameras.", body: facts(ctx, PV_FACTS) })}
 
