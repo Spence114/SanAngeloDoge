@@ -147,10 +147,10 @@ export const RIGHTS_PREFACE = [
 export const SAPD_CALLOUT = {
   title: "Working with SAPD",
   paras: [
-    "San Angelo's Police Chief and the department's technology team have heard these concerns and are working with us to find the best solutions. We talk regularly, and they are trying to do right by residents. <span class=\"unv\">They are reducing license plate cameras from 33 to 20</span> and revisiting contracts and agreements.",
+    "San Angelo's Police Chief and the department's technology team have heard these concerns and are working with us to find the best solutions. We talk regularly, and they are trying to do right by residents. SAPD has ended its Flock license plate reader service and moved to Axon, cutting the number of plate cameras from 33 to 20, and is revisiting its contracts and agreements.",
     "We are lucky to have them, and we are eager to work with them to make San Angelo a leader in privacy and security.",
   ],
-  note: "From our regular conversations with SAPD. The camera count is in pink until it appears in a public document.",
+  note: "Confirmed with SAPD, Nov 30, 2026.",
 };
 
 /** The short version, in order of importance. */
