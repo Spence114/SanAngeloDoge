@@ -4,6 +4,7 @@ import {
   CONSTITUTION_NOTE,
   COURTS,
   CRITICS,
+  EVIDENCE,
   FLOCK_RESPONSE,
   HOW_IT_WORKS,
   LOCAL_PLAN,
@@ -24,6 +25,8 @@ import {
   STANCE,
   STANCE_AFTER,
   SUPPORTERS,
+  TECH_TIMELINE,
+  TEXAS_LAW,
 } from "../content/privacy.ts";
 import { bullets, chip, docs, facts, ICON, keyPoints, pageHead, prose, questions, section, timeline } from "../render/components.ts";
 import { anchorLink, type Ctx, ext, rich } from "../render/html.ts";
@@ -36,7 +39,13 @@ export function privacyPage(ctx: Ctx): string {
     <div class="panel"><h3>What supporters say</h3><ul class="plain">${SUPPORTERS.map((s) => `<li>${rich(ctx, s)}</li>`).join("")}</ul></div>
     <div class="panel"><h3>What critics raise</h3><ul class="plain">${CRITICS.map((s) => `<li>${rich(ctx, s)}</li>`).join("")}</ul></div>
   </div>
-  <div class="aside-box"><h3>Flock's response</h3><p>${rich(ctx, FLOCK_RESPONSE)}</p></div>`;
+  <div class="aside-box"><h3>Flock's response</h3><p>${rich(ctx, FLOCK_RESPONSE)}</p></div>
+  <h3 class="sub-h">What the research says</h3>
+  <div class="split">
+    <div class="panel"><h3>Evidence that they help</h3><p>${rich(ctx, EVIDENCE.pro)}</p></div>
+    <div class="panel"><h3>Why the evidence is unsettled</h3><p>${rich(ctx, EVIDENCE.con)}</p></div>
+  </div>
+  <p>${rich(ctx, EVIDENCE.ours)}</p>`;
 
   const stanceBar = `<div class="wrap stance-wrap"><div class="stance-bar">
     <p><strong>Our view.</strong> ${PV_STANCE_SHORT.replace(/^Our view: /, "")}</p>
@@ -113,6 +122,7 @@ export function privacyPage(ctx: Ctx): string {
     <div class="fin-card"><h3>What SAPD pays Axon each year</h3>${axonChart}
       <p class="note">${rich(ctx, "Each contract total divided by its years of payments. Under the 2026 contract the City pays $0 in year one, then $1,019,075 a year from December 2027 through December 2033. {{c:cc-agenda-2019-10-01}} {{c:cc-packet-2020-05-19}} {{c:cc-packet-2024-08-19}} {{c:cc-packet-2026-11-17}}")}</p>
     </div>
+    <div class="fin-card"><h3>Contract timeline</h3>${timeline(ctx, TECH_TIMELINE)}</div>
     <div class="fin-card"><h3>Tom Green County Sheriff's Office</h3>
       <ul class="plain">
         <li>${rich(ctx, "In the year ended Sept 30, 2025, Tom Green County paid Axon $120,997 in nine payments, recorded as equipment. The check register does not name the office that received it. {{c:tgc-checkruns-fy2025}}")}</li>
@@ -134,20 +144,20 @@ export function privacyPage(ctx: Ctx): string {
 
   return `${pageHead({
     eyebrow: "Issues",
-    title: "License plate cameras and police drones",
+    title: "Police cameras, drones, and privacy",
     lede: PV_LEDE,
     meta: [`Updated ${SITE.updated}`],
   })}
 ${keyPoints(ctx, [
-  { kicker: "The contract", big: "$309,050", text: "The spending limit for Flock plate cameras and police drones. Council approved it 7 to 0 on Oct 7, 2025.", tone: "city", cite: ["cc-agenda-2025-10-07", "cc-minutes-2025-10-07"] },
-  { kicker: "How it works", big: "Every plate", text: "Each camera photographs passing vehicles and reads the plate. A match to a hotlist alerts officers.", tone: "ink", cite: ["npr-2026-02-17", "flock-lpr-product"], link: anchorLink(ctx, "privacy", "how", `How the system works ${ICON.arrow}`, "key-go") },
-  { kicker: "Who pays", big: "Mostly grants", text: "Two state awards total $464,961. The local match is $77,495.", tone: "county", cite: ["cc-packet-2025-10-07"] },
+  { kicker: "The contract", big: "$8.8M", text: "Axon body cameras, Tasers, drones, plate cameras, and AI report software over eight years. Council approved it 6 to 0 on Nov 17, 2026.", tone: "city", cite: ["cc-packet-2026-11-17", "sal-2026-11-20-axon"], link: anchorLink(ctx, "privacy", "spending", `What it costs ${ICON.arrow}`, "key-go") },
+  { kicker: "Plate cameras", big: "20 poles", text: "Axon pole cameras replace SAPD's Flock cameras, whose contract ends in February 2027. Patrol cars also read plates.", tone: "ink", cite: ["cc-packet-2026-11-17", "cc-packet-2024-08-19"], link: anchorLink(ctx, "privacy", "how", `How the system works ${ICON.arrow}`, "key-go") },
+  { kicker: "City share", big: "$1.02M a year", text: "From December 2027. Grants are expected to cover another $208,065 a year but are not guaranteed.", tone: "county", cite: ["cc-packet-2026-11-17"] },
   { kicker: "Our view", big: "Own it locally", text: "We support cameras the City owns, kept off the internet, and searched only for an APB or a warrant.", tone: "saisd", link: anchorLink(ctx, "privacy", "stand", `Where we stand ${ICON.arrow}`, "key-go") },
-], "The short version", "In 2025 the City bought cameras that read every passing license plate, plus police drones. We support catching criminals. We believe the City should own the system, keep the data here, and search it only for an alert or a warrant.")}
+], "The short version", "In 2025 the City bought Flock plate cameras and police drones. In 2026 it chose Axon for those and more, through 2034. Much of this technology helps officers do their jobs. We believe the City should own the plate camera system, keep the data here, and search it only for an alert or a warrant.")}
 
 ${section({ id: "map", title: "Where the cameras are", note: "Plate readers that volunteers have reported in and around San Angelo. The map includes cameras run by any agency or business, not only SAPD.", body: map })}
 
-${section({ id: "spending", title: "What police technology costs", note: "What the money buys, what SAPD pays Axon each year, and what we know so far about the Sheriff's Office. Yearly figures are our arithmetic from the contracts.", body: spend })}
+${section({ id: "spending", title: "What police technology costs", note: "What the money buys, what SAPD pays Axon each year, the contract timeline, and what we know so far about the Sheriff's Office. Yearly figures are our arithmetic from the contracts.", body: spend })}
 
 ${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "Our proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights })}
 
@@ -156,17 +166,17 @@ ${section({ id: "act", title: "What you can do", body: bullets(ctx, PV_TODO) })}
 ${moreHead()}
 ${section({ id: "stand", fold: true, title: "Where we stand", note: "Our opinion, labeled as such: a City-owned system, kept local.", body: stance })}
 
-${section({ id: "glance", fold: true, title: "What the City bought", note: "The contract, the vote, who pays, and how many cameras.", body: facts(ctx, PV_FACTS) })}
+${section({ id: "glance", fold: true, title: "What the City bought", note: "The 2026 Axon contract, the 2025 Flock contract, who pays, and the cameras.", body: facts(ctx, PV_FACTS) })}
 
-${section({ id: "how", title: "How the system works", note: "What the cameras record, how long it is kept, and who can search it.", body: prose(ctx, HOW_IT_WORKS), fold: true })}
+${section({ id: "how", title: "How the system works", note: "What the cameras record, how long it is kept, who can search it, and how AI reports work.", body: prose(ctx, HOW_IT_WORKS), fold: true })}
 
-${section({ id: "constitution", fold: true, title: "The constitutional questions", note: CONSTITUTION_NOTE, body: `${prose(ctx, CONSTITUTION_INTRO)}<h3 class="sub-h">How the courts have ruled</h3>${timeline(ctx, COURTS)}` })}
+${section({ id: "constitution", fold: true, title: "The law: courts and Texas", note: CONSTITUTION_NOTE, body: `${prose(ctx, CONSTITUTION_INTRO)}<h3 class="sub-h">How the courts have ruled</h3>${timeline(ctx, COURTS)}<h3 class="sub-h">What Texas law says</h3>${prose(ctx, TEXAS_LAW)}` })}
 
-${section({ id: "sides", title: "The case for and against", note: "The arguments as each side makes them in the national debate over Flock. Our own view is above, under Where we stand.", body: sides, fold: true })}
+${section({ id: "sides", title: "The case for and against", note: "The arguments each side makes in the national debate over plate cameras, and what the research shows. Our own view is under Where we stand.", body: sides, fold: true })}
 
 ${section({ id: "open", title: "Questions residents ask", note: PV_QUESTIONS_NOTE, body: questions(PV_QUESTIONS), fold: true })}
 
-${section({ id: "docs", title: "Documents and coverage", note: "The agenda, packet, minutes, court rulings, and news coverage behind this page.", body: docs(PV_DOCS), fold: true })}
+${section({ id: "docs", title: "Documents and coverage", note: "The agendas, packets, minutes, court rulings, and coverage behind this page.", body: docs(PV_DOCS), fold: true })}
 
 ${nextStep(ctx, { step: "One more thing", title: "Help keep this going", text: "This site is paid for by citizens. Help us build the live dashboard: debt, budgets, votes, and alerts.", route: "proposal", label: "Support Transparency" })}`;
 }

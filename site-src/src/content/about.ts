@@ -10,7 +10,7 @@ export const WHO = [
 
 export const DISCLOSURE = [
   "Spencer Matthews, who writes this site, builds AI systems for businesses and organizations through his company, Mosir.",
-  "He is also helping the San Angelo Police Department decide how to choose a local company to build the City-owned plate camera system described on our Flock cameras page.",
+  "He is also helping the San Angelo Police Department decide how to choose a local company to build the City-owned plate camera system described on our police cameras page.",
 ];
 
 export const STANDARDS: Fact[] = [
