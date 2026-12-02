@@ -1498,3 +1498,6 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 /* Added project sections: stacked tables, facts, and lists with small subheadings */
 .parts { display: flex; flex-direction: column; gap: 18px; }
 .parts .part-h { font-size: 17px; color: var(--ink); margin-top: 6px; }
+
+.spend-stack { display: flex; flex-direction: column; gap: 16px; }
+.spend-stack .fin-card .note { max-width: 90ch; }

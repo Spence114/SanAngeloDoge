@@ -27,6 +27,7 @@ import {
 } from "../content/privacy.ts";
 import { bullets, chip, docs, facts, ICON, keyPoints, pageHead, prose, questions, section, timeline } from "../render/components.ts";
 import { anchorLink, type Ctx, ext, rich } from "../render/html.ts";
+import { hbars } from "../render/charts.ts";
 import { bottomLine, moreHead, nextStep } from "../render/guide.ts";
 import { leadersBox } from "../render/rights.ts";
 
@@ -81,6 +82,47 @@ export function privacyPage(ctx: Ctx): string {
   </div>`;
 
 
+  // Police technology spending. Per-year figures are our arithmetic from the contract totals and payment schedules.
+  const usdK = (v: number) => (v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1e3)}K`);
+  const axonChart = hbars({
+    aria: "What SAPD pays Axon each year under each contract: about $336,000 a year under the 2019 contract, $749,000 under the 2024 renewal, and $1.23 million under the 2026 contract, of which about $1.02 million is the City's share.",
+    max: 1.5e6,
+    step: 0.5e6,
+    tick: (v) => (v === 0 ? "$0" : `$${v / 1e6}M`),
+    legend: [
+      { cls: "p", label: "City pays" },
+      { cls: "r", label: "Expected grants (not guaranteed)" },
+    ],
+    rows: [
+      { label: "2019 contract", sub: "$1.68M over 5 years", segs: [{ v: 336379, cls: "p", title: "$336,379 a year" }], value: "$336K" },
+      { label: "2024 renewal", sub: "$3.74M over 5 years", segs: [{ v: 748749, cls: "p", title: "$748,749 a year" }], value: "$749K", valueCls: "" },
+      { label: "2026 contract", sub: "$8.80M over 8 years", segs: [{ v: 1019075, cls: "p", title: "$1,019,075 a year, City share" }, { v: 208065, cls: "r", title: "$208,065 a year, expected grants" }], value: "$1.23M" },
+    ],
+  });
+  const buys = `<div class="fin-card"><h3>What the money buys</h3>
+      <p>${rich(ctx, "These are subscription contracts. The yearly payment covers the equipment, the software licenses, cloud storage for video and evidence, warranties, and scheduled replacement of some gear. Under the 2026 contract that includes:")}</p>
+      <ul class="plain">
+        <li>Body cameras worn on officers' chests, and cameras in patrol cars</li>
+        <li>Tasers</li>
+        <li>Evidence.com, where video and evidence are stored for court</li>
+        <li>Starting in 2027: drones that can reach a call before a patrol car, 20 pole-mounted plate readers replacing the Flock cameras, and software that drafts reports from body camera audio ${rich(ctx, "{{c:cc-packet-2026-11-17}}")}</li>
+      </ul>
+    </div>`;
+  const spendView = `<div class="stance-bar"><p><strong>Our view.</strong> Much of this is money well spent. Body cameras protect residents and officers alike, Tasers give officers a choice short of a gun, and a drone or a camera can do work that would otherwise take an officer the City has trouble hiring. Technology can extend a police force. The question is where and how the money is spent: what the City owns and what it rents, where residents' data is kept, who can search it, and whether each long contract is weighed in the budget next to everything else. ${anchorLink(ctx, "privacy", "stand", `Where we stand ${ICON.arrow}`, "stance-go")}</p></div>`;
+  const spend = `<div class="spend-stack">${spendView}${buys}
+    <div class="fin-card"><h3>What SAPD pays Axon each year</h3>${axonChart}
+      <p class="note">${rich(ctx, "Each contract total divided by its years of payments. Under the 2026 contract the City pays $0 in year one, then $1,019,075 a year from December 2027 through December 2033. {{c:cc-agenda-2019-10-01}} {{c:cc-packet-2020-05-19}} {{c:cc-packet-2024-08-19}} {{c:cc-packet-2026-11-17}}")}</p>
+    </div>
+    <div class="fin-card"><h3>Tom Green County Sheriff's Office</h3>
+      <ul class="plain">
+        <li>${rich(ctx, "In the year ended Sept 30, 2025, Tom Green County paid Axon $120,997 in nine payments, recorded as equipment. The check register does not name the office that received it. {{c:tgc-checkruns-fy2025}}")}</li>
+        <li>${rich(ctx, "In August 2026 the Commissioners Court voted 4 to 1 to accept part of a $127,762 state grant for a vehicle theft investigator and to strip out the money for Flock cameras. The Sheriff's Office told the court it would install the cameras from its own budget. {{c:sal-2026-08-sheriff-flock}}")}</li>
+        <li>We have not yet found the County's Axon agreement, its term, or its yearly cost, so we cannot chart the Sheriff's costs over time the way we can for SAPD. We will add them when we have the records.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">${rich(ctx, "<b>Why these costs are hard to find.</b> Police technology is approved one contract at a time, not as a line in the yearly budget, and the budget book does not name Axon or Flock. The 2024 Axon renewal was paid from a short-term tax note, Series 2024, repaid from property taxes. The 2026 contract runs eight years, longer than any single budget; Council approved it 6 to 0 on Nov 17, 2026. {{c:cc-packet-2024-08-19}} {{c:sal-2026-11-20-axon}}")}</p>`;
+
   const mapUrl = "https://maps.deflock.org/?lat=31.4748&lng=-100.4362&zoom=10.96";
   const map = `<figure class="ext-map">
     <div class="ext-map-frame" data-embed-src="${mapUrl}" data-embed-title="Live DeFlock map of license plate reader cameras around San Angelo">
@@ -104,6 +146,8 @@ ${keyPoints(ctx, [
 ], "The short version", "In 2025 the City bought cameras that read every passing license plate, plus police drones. We support catching criminals. We believe the City should own the system, keep the data here, and search it only for an alert or a warrant.")}
 
 ${section({ id: "map", title: "Where the cameras are", note: "Plate readers that volunteers have reported in and around San Angelo. The map includes cameras run by any agency or business, not only SAPD.", body: map })}
+
+${section({ id: "spending", title: "What police technology costs", note: "What the money buys, what SAPD pays Axon each year, and what we know so far about the Sheriff's Office. Yearly figures are our arithmetic from the contracts.", body: spend })}
 
 ${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "Our proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights })}
 
