@@ -136,6 +136,23 @@ export function projectPage(ctx: Ctx, id: ProjectId): string {
     extra = section({ id: "more", title: p.extra.title, note: p.extra.note ? rich(ctx, p.extra.note) : undefined, body, band: true });
   }
 
+  const more = (p.more ?? [])
+    .map((m) => {
+      const body = m.parts
+        .map(
+          (x) =>
+            (x.h ? `<h3 class="part-h">${x.h}</h3>` : "") +
+            (x.p ? `<p>${rich(ctx, x.p)}</p>` : "") +
+            (x.table ? table(ctx, x.table, m.title) : "") +
+            (x.tableNote ? `<p class="note">${rich(ctx, x.tableNote)}</p>` : "") +
+            (x.facts ? facts(ctx, x.facts) : "") +
+            (x.bullets ? bullets(ctx, x.bullets) : ""),
+        )
+        .join("");
+      return section({ id: m.id, title: m.title, note: m.note ? rich(ctx, m.note) : undefined, body: `<div class="parts">${body}</div>`, band: m.band, fold: m.fold });
+    })
+    .join("\n\n");
+
   return `${pageHead({
     eyebrow: p.eyebrow,
     title: p.title,
@@ -150,6 +167,8 @@ ${reportsFor(ctx, byTopic(id), "Our reports on this project")}
 ${section({ id: "glance", title: "At a glance", note: p.factsNote, body: facts(ctx, p.facts) })}
 
 ${extra}
+
+${more}
 
 ${section({ id: "history", title: "How we got here", note: "The timeline, step by step.", body: timeline(ctx, p.timeline), fold: true })}
 

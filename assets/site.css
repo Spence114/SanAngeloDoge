@@ -1494,3 +1494,7 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .ext-map-load { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); box-shadow: 0 2px 12px rgba(0, 0, 0, .35); }
 .ext-map figcaption { font-size: 14px; color: var(--ink-2); max-width: 90ch; }
 @media (max-width: 700px) { .ext-map-frame.live { aspect-ratio: 3 / 4; } }
+
+/* Added project sections: stacked tables, facts, and lists with small subheadings */
+.parts { display: flex; flex-direction: column; gap: 18px; }
+.parts .part-h { font-size: 17px; color: var(--ink); margin-top: 6px; }

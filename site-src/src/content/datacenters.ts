@@ -62,11 +62,11 @@ export const PROJECTS: ProjectCard[] = [
     where: "Private land under county jurisdiction",
     whereCite: ["sal-20260923"],
     rows: [
-      { k: "Size", v: "1 GW requested from ERCOT", cite: ["sal-20260923", "cipher-8k-20260804-deck"] },
+      { k: "Size", v: "1 GW, conditionally approved by ERCOT", cite: ["cipher-8k-20261102-pr", "cipher-8k-20260804-deck"] },
       { k: "Power", v: "AEP grid, Red Creek substation", cite: ["sal-20260923", "cipher-10k-2025"] },
       { k: "Water", v: "Closed loop; fill water trucked in, per Cipher", cite: ["sal-20260923"], unv: true },
     ],
-    status: "Conditional grid approval",
+    status: "Conditional 1 GW grid approval",
     statusCite: ["cipher-8k-20261102-pr"],
   },
   {
@@ -234,6 +234,25 @@ export const ASK_ANY_PROPOSAL = [
   "What bond covers cleanup and removal if it closes?",
 ];
 
+/** A block inside an added project section: an optional subheading, then any of a paragraph, facts, a table, or bullets. */
+export interface MorePart {
+  h?: string;
+  p?: string;
+  facts?: Fact[];
+  table?: Table;
+  tableNote?: string;
+  bullets?: string[];
+}
+
+export interface MoreSection {
+  id: string;
+  title: string;
+  note?: string;
+  parts: MorePart[];
+  band?: boolean;
+  fold?: boolean;
+}
+
 export interface ProjectPage {
   id: ProjectId;
   eyebrow: string;
@@ -243,6 +262,7 @@ export interface ProjectPage {
   factsNote: string;
   facts: Fact[];
   extra?: { title: string; note?: string; facts?: Fact[]; table?: Table; tableNote?: string };
+  more?: MoreSection[];
   timeline: TimelineItem[];
   questions: OpenQuestion[];
   doNote?: string;
@@ -320,24 +340,25 @@ export const PROJECT_PAGES: Record<ProjectId, ProjectPage> = {
     eyebrow: "Data center · County jurisdiction",
     title: "Cipher data center",
     lede: "A 1-gigawatt data center proposed by Cipher Digital on private land just east of the Skybox site, running south along City Farm Road to the Red Creek substation. It is under county jurisdiction, so no city ordinance applies and the county has no zoning power.",
-    chips: ["Conditional grid approval", "No tenant"],
+    chips: ["Conditional 1 GW grid approval", "No tenant"],
     factsNote: "Much of what is known about this site comes from Cipher's Sep 22 briefing to the Commissioners Court. Those statements are shown in pink until they appear in a filing or agreement.",
     facts: [
-      { k: "Developer", v: "Cipher Digital Inc. (Nasdaq: CIFR), through Colchis LLC. Cipher bought 53% of Colchis LLC in late 2025 and raised its stake to 76% in early 2026 through capital contributions. The partner holding the remaining 24% is not named. Cipher's filings say clauses in the agreement could require it to buy out the partner's share after events Cipher does not control.", cite: ["cipher-10k-2025-note8-detail", "cipher-10q-2026q1", "cipher-10q-2026q2-jv"] },
+      { k: "Developer", v: "Cipher Digital Inc. (Nasdaq: CIFR), through Colchis LLC. Cipher bought 53% of Colchis LLC in late 2025 and raised its stake to 76% in early 2026 through capital contributions; it still held 76% on Sep 30, 2026. The partner holding the remaining 24% is not named. Cipher's filings say clauses in the agreement could require it to buy out the partner's share after events Cipher does not control.", cite: ["cipher-10k-2025-note8-detail", "cipher-10q-2026q1", "cipher-10q-2026q2-jv", "cipher-10q-2026q3"] },
       { k: "Purchase date", v: "Cipher's 2025 annual report says it bought into Colchis LLC in November 2025; the notes to its financial statements say October 2025.", cite: ["cipher-10k-2025", "cipher-10k-2025-note8-detail"] },
-      { k: "Site", v: "Private land off US 67 North, running south down City Farm Road to the Red Creek substation, which sits in the middle of Cipher's land. \"A few hundred acres\" bought, with options toward about 600 acres. Price not disclosed.", cite: ["sal-20260923", "cipher-10k-2025"] },
-      { k: "Size", v: "1 GW requested from ERCOT.", cite: ["sal-20260923", "cipher-8k-20260804-deck"] },
+      { k: "Site", v: "Private land off US 67 North, running south down City Farm Road to the Red Creek substation, which sits in the middle of Cipher's land. \"A few hundred acres\" bought, with options toward about 600 acres. Price not disclosed. <span class=\"unv\">Cipher's CEO said in November the site has been expanded to 622 acres.</span>", cite: ["sal-20260923", "cipher-10k-2025", "cipher-q3-2026-call"] },
+      { k: "Size", v: "1 GW (1,000 MW gross). Cipher's August investor slides set a target of 2028 to energize the site, subject to ERCOT's process.", cite: ["sal-20260923", "cipher-8k-20260804-deck"] },
       { k: "Power", v: "AEP Texas grid at Red Creek. Cipher says it paid AEP a $17 million interconnection fee and holds a conditional utility approval.", cite: ["sal-20260923", "cipher-10k-2025", "cipher-8k-20260804-deck"] },
-      { k: "Grid status", v: "Conditional approval. ERCOT gave the site a conditional base load classification for 1 GW in its first review round (\"Batch Zero\"). Cipher says it expects the final classification in December, after the state audit. A conditional classification is not a final grid connection.", cite: ["cipher-8k-20261102-pr", "cipher-q3-2026-call"] },
+      { k: "Grid status", v: "Power allocated, on conditions. ERCOT gave the site a conditional base load classification for the full 1 GW in its first review round (\"Batch Zero\"). Cipher says it expects the final classification in December, after the state audit. A conditional classification is not yet a final grid connection.", cite: ["cipher-8k-20261102-pr", "cipher-q3-2026-call"] },
       { k: "Cooling and water", v: "Closed loop with air-cooled chillers. About 2 million gallons of non-potable water (produced or brackish) trucked in to fill the loop, then about 5 gallons a day per employee. No drinking water for cooling, construction, or dust control. Cipher said it is not drilling drinking-water wells. Loop water treated and hauled off when changed.", cite: ["sal-20260923"], src: "Cipher at Commissioners Court, Sep 22, 2026", unv: true },
       { k: "Backup power", v: "Four-hour batteries, per Cipher. No TCEQ power plant application on file.", cite: ["sal-20260923", "tceq-nsr-pending"] },
-      { k: "Tenant", v: "None signed for this site. Cipher's $5.5 billion, 15-year Amazon Web Services lease is for its Black Pearl site near Wink, in Winkler County, not this one.", cite: ["cipher-10k-2025", "cipher-8k-20251103-pr", "texas-almanac-winkler"] },
+      { k: "Tenant", v: "None signed for this site. Cipher's $5.5 billion, 15-year Amazon Web Services lease is for its Black Pearl site near Wink, in Winkler County, not this one. <span class=\"unv\">Cipher's CEO said in November he does not expect a signed lease here before the site has its grid connection.</span>", cite: ["cipher-10k-2025", "cipher-8k-20251103-pr", "texas-almanac-winkler", "cipher-q3-2026-call"] },
       { k: "Jobs", v: "Company estimate: at least 100 permanent jobs, maybe 200 to 300, average pay $70,000 to $80,000. Construction would last almost two years; Commissioner Nanny asked about a workforce of roughly 1,000.", cite: ["sal-20260923"], src: "Cipher, Sep 22, 2026", unv: true },
       { k: "Timeline", v: "Company plan: design final in late 2026; construction from early 2027 if the audit clears; 14 to 20 months to build.", cite: ["sal-20260923"], src: "Cipher, Sep 22, 2026", unv: true },
       { k: "Taxes", v: "Cipher says it is not seeking an abatement, but suggested a tax agreement tied to operating rules.", cite: ["sal-20260923"], src: "Cipher, Sep 22, 2026", unv: true },
       { k: "School district", v: "Veribest ISD, as stated by Councilman Patrick Keely at the Sep 22 meeting. Not SAISD.", cite: ["sal-20260923"], src: "News coverage", unv: true },
       { k: "County role", v: "No county zoning. The county controls its roads, and Cipher needs a road-use agreement for City Farm Road.", cite: ["sal-20260923", "tx-transp-251016"] },
-      { k: "Company finances", v: "First quarter 2026: net loss $114.3 million; total debt $4.73 billion; interest expense $59.2 million against $34.8 million of bitcoin mining revenue. Net losses in each of 2023, 2024, and 2025; accumulated deficit $1.118 billion.", cite: ["cipher-10q-2026q1-ops", "cipher-10q-2026q1-bs", "cipher-10k-2025-ops"] },
+      { k: "Company finances", v: "Third quarter 2026: revenue $26.7 million, including $5.9 million from its first data center lease; operating loss $71.9 million. The quarter showed net income of $31.6 million because of a $127.2 million non-cash gain on warrants. For the first nine months of 2026, net loss $350.2 million. Total debt $6.0 billion on Sep 30, 2026, before $850 million of convertible notes issued in October. Net losses in each of 2023, 2024, and 2025.", cite: ["cipher-8k-20261102-pr", "cipher-10q-2026q3", "cipher-10k-2025-ops"] },
+      { k: "Credit ratings", v: "Cipher has three bond issues, each tied to one of its other Texas campuses. All three are rated below investment grade: Ba2 or Ba3 by Moody's and BB- by Fitch. No bonds have been issued for this site. Details and the agencies' reasons are below.", cite: ["cipher-8k-20260804-deck", "cipher-10q-2026q3"] },
     ],
     extra: {
       title: "What commissioners asked for on Sep 22",
@@ -349,6 +370,110 @@ export const PROJECT_PAGES: Record<ProjectId, ProjectPage> = {
         { k: "Lane Carter", v: "Said any abatement would be handled like past wind and solar negotiations.", cite: ["sal-20260923"], unv: true },
       ],
     },
+    more: [
+      {
+        id: "bonds",
+        title: "How Cipher pays for its data centers",
+        note: "Cipher pays for each leased campus with its own bond issue, backed by that campus and its lease. None of these bonds is for the San Angelo site.",
+        parts: [
+          {
+            table: {
+              head: ["Bond issue", "Campus", "Amount", "Interest", "Due", "Moody's / Fitch"],
+              rows: [
+                ["Cipher Compute LLC {{c:cipher-10q-2026q3}}", "Barber Lake, Colorado City", "$1.733 billion", "7.125%", "Nov 2030", "Ba3 / BB- {{c:cipher-8k-20260505-deck,cipher-8k-20260804-deck}}"],
+                ["Black Pearl Compute LLC {{c:cipher-10q-2026q3}}", "Black Pearl, Wink", "$2.0 billion", "6.125%", "Feb 2031", "Ba2 / BB- {{c:cipher-8k-20260505-deck,cipher-8k-20260804-deck}}"],
+                ["Stingray Compute LLC {{c:cipher-10q-2026q3}}", "Stingray", "$810 million", "6.000%", "Jun 2031", "Ba2 / BB- {{c:cipher-8k-20260804-deck}}"],
+              ],
+              num: [2, 3],
+            },
+            tableNote: "Amounts are principal, as listed in Cipher's filings. Ratings are as listed in Cipher's own investor slides filed with the SEC.",
+          },
+          {
+            facts: [
+              { k: "What the ratings mean", v: "Fitch's scale puts BBB and above in investment grade and BB through D in speculative grade. Moody's Ba ratings sit on the same side of that line. Bonds rated below investment grade are commonly called high yield or junk bonds. Cipher's own slides describe the Barber Lake bond as a high-yield bond.", cite: ["fitch-definitions", "lt-rating-scale", "ms-credit-ratings", "cipher-8k-20260505-deck"] },
+              { k: "Fitch's reason", v: "Fitch wrote that its BB- rating reflects its view of elevated completion risk at Barber Lake: the risk that the campus is not finished on time and on budget.", cite: ["fitch-apld-20251112"] },
+              { k: "Moody's reason", v: "Moody's summary of its first Ba3 rating names stable operating cash flow from 10-year leases in Cipher's favor, and a limited track record in data centers and low debt service coverage against it. Debt service coverage compares the cash a campus earns with its bond payments.", cite: ["moodys-cipher-compute"] },
+              { k: "Later Fitch review", v: "A news report says Fitch affirmed the BB- rating with a stable outlook in November 2026, citing advanced construction and contracted revenue, and said the rest of the build still carries a risk of cost overruns and delays. We have not read Fitch's own notice.", cite: ["tu-fitch-affirm-2026"], src: "News report", unv: true },
+              { k: "Investor demand", v: "Bloomberg reported about $13 billion of orders for the $2 billion Black Pearl issue.", cite: ["block-blackpearl-20260204"], src: "News report citing Bloomberg", unv: true },
+              { k: "Cipher's view", v: "Cipher's CEO said its bond interest rates have improved with each issue, from 7.125% to 6.125% to 6%, that its project bonds have outperformed peers, and that its contracted projects are funded through completion.", cite: ["cipher-q3-2026-call"], src: "Company statement, Nov 2, 2026", unv: true },
+            ],
+          },
+        ],
+      },
+      {
+        id: "record",
+        title: "Cipher's track record so far",
+        note: "Cipher signed its first data center lease, for its Barber Lake campus in Colorado City, in September 2025. Both of its leased campuses are being delivered in phases and are not yet finished. {{c:cipher-pr-20250925,cipher-10q-2026q3}}",
+        parts: [
+          {
+            table: {
+              head: ["", "Barber Lake (Colorado City)", "Black Pearl (Wink)", "This site (San Angelo)"],
+              rows: [
+                ["Size", "300 MW gross {{c:cipher-10q-2026q3}}", "About 300 MW gross {{c:cipher-10q-2026q3}}", "1,000 MW gross {{c:cipher-8k-20260804-deck}}"],
+                ["Tenant", "Fluidstack; Google backs $1.4 billion of its lease payments. Lease term now 20 years. {{c:cipher-pr-20250925,cipher-8k-20261102-pr}}", "An investment grade company on a 15-year lease; Cipher has named it as Amazon Web Services. {{c:cipher-10q-2026q3,cipher-8k-20251103-pr}}", "None named {{c:cipher-q3-2026-call}}"],
+                ["First promised", "168 MW by September 2026 {{c:cipher-pr-20250925,cipher-8k-20260804-deck}}", "Not found in the records we reviewed", "2028 target to energize {{c:cipher-8k-20260804-deck}}"],
+                ["Where it stands", "Data halls now due from Q4 2026 through Q1 2027, under a September 2026 lease amendment {{c:cipher-10q-2026q3}}", "First phase began August 2026 {{c:cipher-10q-2026q3}}", "Conditional ERCOT classification; no construction {{c:cipher-8k-20261102-pr}}"],
+                ["Ready so far", "51 MW, with a ready-for-service notice sent in early November {{c:cipher-q3-2026-call}}", "18 MW, ahead of schedule at the tenant's request {{c:cipher-q3-2026-call}}", "None"],
+                ["Bonds", "$1.733 billion, Ba3 / BB- {{c:cipher-10q-2026q3,cipher-8k-20260505-deck}}", "$2.0 billion, Ba2 / BB- {{c:cipher-10q-2026q3,cipher-8k-20260505-deck}}", "None"],
+              ],
+              unv: ["4:1", "4:2"],
+            },
+            tableNote: "The \"Ready so far\" row is Cipher's own statement on its Nov 2, 2026 earnings call, shown in pink.",
+          },
+          {
+            facts: [
+              { k: "Barber Lake schedule", v: "Cipher announced in September 2025 that it expected to deliver 168 MW at Barber Lake by September 2026. Its August 2026 investor slides still showed initial delivery in September 2026 and rent starting in October 2026. In September 2026, Cipher and its tenant amended the lease after tenant change orders, setting phased delivery of data halls from Q4 2026 through Q1 2027.", cite: ["cipher-pr-20250925", "cipher-8k-20260804-deck", "cipher-10q-2026q3"] },
+              { k: "Barber Lake cost", v: "Cipher's CEO said Barber Lake was first planned at $9 million to $11 million per megawatt of computing capacity and financed at $10.4 million. After about $409 million of change orders, he said Cipher's cost rose to $13 million per megawatt. The tenant pays back about $50 million; Cipher bears the other $359 million in exchange for a 10-year lease extension. He said the cost would have been $12.3 million without the amendment.", cite: ["cipher-q3-2026-call", "cipher-10q-2026q3"], src: "Company statement, Nov 2, 2026", unv: true },
+              { k: "Cipher's explanation", v: "The CEO said the tenant made more change orders over the past year than expected, that large change orders affect cost and schedule, that labor costs have risen, and that construction is on track for the amended schedule.", cite: ["cipher-q3-2026-call"], src: "Company statement, Nov 2, 2026", unv: true },
+              { k: "Size compared", v: "At 1,000 MW gross, this site would be about 3.3 times the size of Barber Lake (300 MW gross).", cite: ["cipher-8k-20260804-deck", "cipher-10q-2026q3", "our-analysis"] },
+            ],
+          },
+        ],
+      },
+      {
+        id: "weigh",
+        title: "Weighing the record",
+        note: "Our summary of the facts above, with both sides.",
+        parts: [
+          {
+            h: "Concerns",
+            bullets: [
+              "No tenant has been named for this site. Cipher's CEO said he does not expect a signed lease before the grid connection. {{c:cipher-q3-2026-call}}",
+              "Barber Lake, Cipher's first leased campus, moved from delivery by September 2026 to phased delivery through Q1 2027, and its cost per megawatt rose. {{c:cipher-pr-20250925,cipher-10q-2026q3,cipher-q3-2026-call}}",
+              "All three of Cipher's bond issues are rated below investment grade. Fitch's stated reason for Barber Lake is completion risk. {{c:cipher-8k-20260804-deck,fitch-apld-20251112}}",
+              "The company still runs an operating loss: $71.9 million in Q3 2026. Its total debt was $6.0 billion on Sep 30, 2026. {{c:cipher-8k-20261102-pr,cipher-10q-2026q3}}",
+              "Cipher owns 76% of the venture behind this site. The partner holding the other 24% has not been named. {{c:cipher-10q-2026q3}}",
+              "The County cannot zone this land. Its main tools are a road-use agreement and any tax agreement Cipher asks for. {{c:travis-county-powers,tx-transp-251016}}",
+            ],
+          },
+          {
+            h: "In Cipher's favor",
+            bullets: [
+              "Black Pearl began delivering in August 2026, ahead of schedule by Cipher's account, under a 15-year lease with an investment grade tenant. {{c:cipher-10q-2026q3,cipher-q3-2026-call}}",
+              "Barber Lake's lease now runs 20 years, with about $9.1 billion of contracted revenue, and Google backs $1.4 billion of the original tenant's payments. {{c:cipher-8k-20261102-pr,cipher-pr-20250925}}",
+              "Each later bond issue carried a lower interest rate, and the Black Pearl issue drew about $13 billion of orders, per Bloomberg. {{c:cipher-10q-2026q3,block-blackpearl-20260204}}",
+              "This site holds a conditional 1 GW grid classification, and Cipher says it paid AEP a $17 million interconnection fee. {{c:cipher-8k-20261102-pr,sal-20260923}}",
+              "Cipher told commissioners it is not seeking a tax abatement here. {{c:sal-20260923}}",
+            ],
+          },
+        ],
+      },
+      {
+        id: "view",
+        title: "Our observations",
+        note: "Analysis and opinion by Spencer Matthews, labeled as such and kept apart from the record above. Written after attending a public meeting Cipher hosted.",
+        band: true,
+        parts: [
+          {
+            bullets: [
+              "<strong>The substation is the key asset.</strong> The Red Creek substation sits in the middle of Cipher's land, and ERCOT has conditionally classified the site for the full 1 GW. {{c:sal-20260923,cipher-8k-20261102-pr}} Power at this scale is slow to secure: Cipher's own slides target 2028 to energize it. {{c:cipher-8k-20260804-deck}} In our view, the power is likely the main reason this site makes sense for a data center, and it makes it likely the land becomes a data center under some owner, whether or not this project succeeds. We gave the substation less weight in our earlier coverage than we do now.",
+              "<strong>Size.</strong> This proposal is about 3.3 times the size of Barber Lake, the campus Cipher pointed to as its example at its public meeting, which is still being finished. {{c:our-analysis}}",
+              "<strong>If the project failed.</strong> Because the power keeps its value, we think the likelier outcome of a failure is a sale of the site to another developer, not an abandoned field. Texas law gives property tax liens priority over other creditors, which protects taxes already owed. {{c:tx-tax-3205}} A sale would not restore any tax break given up front, and the property's taxable value could drop after a distressed sale. That is why the terms of any tax agreement matter.",
+            ],
+          },
+        ],
+      },
+    ],
     timeline: [
       { d: "Oct 2025", e: "<b>Cipher buys 53% of Colchis LLC</b>, announced Nov 3. {{c:cipher-10k-2025-note8-detail,cipher-8k-20251103-pr}}" },
       { d: "Early 2026", e: "<b>Cipher's stake rises to 76%</b> through capital contributions. {{c:cipher-10q-2026q1}}" },
@@ -367,6 +492,9 @@ export const PROJECT_PAGES: Record<ProjectId, ProjectPage> = {
       { q: "Where will the fill water come from, and how many truckloads on City Farm Road?" },
       { q: "Who pays for road wear, and what bond covers it?" },
       { q: "Will there be a decommissioning bond?" },
+      { q: "Would any tax agreement require a signed lease with a creditworthy tenant before it takes effect, and last no longer than that lease?" },
+      { q: "If the site or the company changes hands, do the County's agreements carry over to the new owner?" },
+      { q: "Who would own the servers and other equipment inside, for property tax purposes?" },
     ],
     todo: [
       `<strong>Speak at Commissioners Court</strong> when a road-use or Chapter 381 agreement comes up: ${L(S.county, "tomgreencountytx.gov")}.`,
