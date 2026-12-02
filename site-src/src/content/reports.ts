@@ -24,6 +24,20 @@ const TH = "/assets/reports";
 
 export const REPORTS: Report[] = [
   {
+    id: "goodfellow",
+    date: "Dec 2, 2026",
+    title: "Goodfellow and the data centers: housing comes first",
+    desc: "What a large data center build did to rent in Abilene and at Dyess Air Force Base, what is proposed near Goodfellow, and the federal review that applies to a foreign tenant. Five things to ask for before construction.",
+    url: `${UP}/goodfellow-housing-and-federal-review.pdf`,
+    thumb: `${TH}/goodfellow-housing-and-federal-review.webp`,
+    format: "PDF",
+    kind: "Analysis",
+    length: "3 pages",
+    topics: ["data-centers", "beacon", "cipher", "skybox"],
+    update:
+      "This replaces our Aug 14, 2026 report on Goodfellow, which we have withdrawn. Its Cipher ownership figures were out of date, and several of its arguments did not depend on where a data center is built. The original remains online behind a withdrawal notice, as a record.",
+  },
+  {
     id: "beacon-darby-letter",
     date: "Nov 3, 2026",
     title: "Letter to Rep. Drew Darby on Beacon's October 21 response",
@@ -59,18 +73,6 @@ export const REPORTS: Report[] = [
     kind: "Analysis",
     length: "2 pages",
     topics: ["data-centers", "beacon"],
-  },
-  {
-    id: "goodfellow",
-    date: "Aug 2026",
-    title: "Threat to Goodfellow and national security",
-    desc: "Three data center plants planned about ten miles from Goodfellow Air Force Base: foreign ownership, scale, radio noise, and housing, plus six federal reviews to request before construction.",
-    url: `${UP}/goodfellow-national-security.pdf`,
-    thumb: `${TH}/goodfellow-national-security.webp`,
-    format: "PDF",
-    kind: "Analysis",
-    length: "4 pages",
-    topics: ["data-centers", "beacon", "cipher"],
   },
   {
     id: "beacon-chemicals",
