@@ -111,6 +111,7 @@ export const STANCE = [
   "<strong>Privacy is a human right.</strong> The Universal Declaration of Human Rights says \"no one shall be subjected to arbitrary interference with his privacy,\" and the Fourth Amendment and the Texas Constitution protect it here. The best systems catch car thieves and find missing children without keeping a searchable record of where everyone else drives. {{c:udhr-12,us-const-4a,tx-const-1-9}}",
   "<strong>Protecting the Fourth Amendment matters most when the technology is new.</strong> The courts are still deciding where plate cameras fall, and the trend favors privacy. San Angelo can lead on this instead of waiting for a ruling. {{c:scotus-carpenter,scotus-chatrie,mass-mccarthy}}",
   "<strong>We support localizing plate cameras.</strong> Keep the cameras, but bring the system home: owned by the City, run on a closed local network, and opened only when there is cause.",
+  "<strong>Keep our police local.</strong> We mean local control of the systems: equipment the City owns and data kept here, not cloud contracts on a vendor's national network. When a department's video, plate reads, and reports sit on a company's network that can be shared with agencies across the country, decisions that belong to San Angelo move to the vendor and to that network. In our view that nationalizes, and in time globalizes, the police force without any legislature voting on it.",
 ];
 
 export const LOCAL_PLAN: Array<{ k: string; v: string }> = [
