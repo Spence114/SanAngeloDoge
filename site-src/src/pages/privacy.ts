@@ -26,7 +26,7 @@ import {
   SUPPORTERS,
 } from "../content/privacy.ts";
 import { bullets, chip, docs, facts, ICON, keyPoints, pageHead, prose, questions, section, timeline } from "../render/components.ts";
-import { anchorLink, type Ctx, rich } from "../render/html.ts";
+import { anchorLink, type Ctx, ext, rich } from "../render/html.ts";
 import { bottomLine, moreHead, nextStep } from "../render/guide.ts";
 import { leadersBox } from "../render/rights.ts";
 
@@ -80,6 +80,16 @@ export function privacyPage(ctx: Ctx): string {
     <p class="note">${RIGHTS_NOTE}</p>
   </div>`;
 
+
+  const mapUrl = "https://maps.deflock.org/?lat=31.4748&lng=-100.4362&zoom=10.96";
+  const map = `<figure class="ext-map">
+    <div class="ext-map-frame" data-embed-src="${mapUrl}" data-embed-title="Live DeFlock map of license plate reader cameras around San Angelo">
+      <img src="/assets/maps/deflock-san-angelo.webp" width="1600" height="1210" loading="lazy" decoding="async" alt="Map of San Angelo with dots marking license plate reader cameras reported to DeFlock, clustered along the main roads and highways into town">
+      <button type="button" class="btn ext-map-load">Load the live map</button>
+    </div>
+    <figcaption>${rich(ctx, "Map: DeFlock, a crowdsourced map built from OpenStreetMap data (© OpenStreetMap contributors). Volunteers report each camera; we have not checked every location. Screenshot taken Dec 2, 2026. {{c:deflock-map}}")} The live map loads from maps.deflock.org only when you press the button. ${ext("https://deflock.org", "About DeFlock")} · ${ext(mapUrl, "Open the full map")}</figcaption>
+  </figure>`;
+
   return `${pageHead({
     eyebrow: "Issues",
     title: "License plate cameras and police drones",
@@ -92,6 +102,8 @@ ${keyPoints(ctx, [
   { kicker: "Who pays", big: "Mostly grants", text: "Two state awards total $464,961. The local match is $77,495.", tone: "county", cite: ["cc-packet-2025-10-07"] },
   { kicker: "Our view", big: "Own it locally", text: "We support cameras the City owns, kept off the internet, and searched only for an APB or a warrant.", tone: "saisd", link: anchorLink(ctx, "privacy", "stand", `Where we stand ${ICON.arrow}`, "key-go") },
 ], "The short version", "In 2025 the City bought cameras that read every passing license plate, plus police drones. We support catching criminals. We believe the City should own the system, keep the data here, and search it only for an alert or a warrant.")}
+
+${section({ id: "map", title: "Where the cameras are", note: "Plate readers that volunteers have reported in and around San Angelo. The map includes cameras run by any agency or business, not only SAPD.", body: map })}
 
 ${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "Our proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights })}
 

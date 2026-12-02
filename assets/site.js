@@ -22,6 +22,20 @@
   const $$ =                                  (sel        , root             = document) =>
     Array.from(root.querySelectorAll   (sel)                           );
 
+  /* ---------- outside maps: load the live map only on request ---------- */
+  $$             ("[data-embed-src]").forEach((box) => {
+    box.querySelector("button")?.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = box.dataset.embedSrc ?? "";
+      f.title = box.dataset.embedTitle ?? "Map";
+      f.allow = "fullscreen";
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      box.replaceChildren(f);
+      box.classList.add("live");
+      f.focus();
+    });
+  });
+
   /* ---------- header ---------- */
   const top = document.getElementById("top");
   const onScroll = () => top?.classList.toggle("scrolled", window.scrollY > 4);
