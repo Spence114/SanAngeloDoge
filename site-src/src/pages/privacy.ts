@@ -99,24 +99,6 @@ export function privacyPage(ctx: Ctx): string {
       { label: "2026 contract", sub: "$8.80M over 8 years", segs: [{ v: 1019075, cls: "p", title: "$1,019,075 a year, City share" }, { v: 208065, cls: "r", title: "$208,065 a year, expected grants" }], value: "$1.23M" },
     ],
   });
-  const itYears: Array<[string, number, string]> = [
-    ["FY2023", 949720, "Actual"],
-    ["FY2024", 996027, "Actual"],
-    ["FY2025", 1976145, "Actual"],
-    ["FY2026", 2323640, "Revised budget"],
-    ["FY2027", 2819783, "Adopted budget"],
-  ];
-  const itChart = hbars({
-    aria: "City Information Technology fund spending: $949,720 in FY2023, $996,027 in FY2024, $1,976,145 in FY2025, $2,323,640 in FY2026, and $2,819,783 budgeted for FY2027.",
-    max: 3e6,
-    step: 1e6,
-    tick: (v) => (v === 0 ? "$0" : `$${v / 1e6}M`),
-    rows: itYears.map(([y, v, kind], i) => {
-      const prev = i > 0 ? itYears[i - 1][1] : 0;
-      const chg = i > 0 ? `${kind}, ${v >= prev ? "+" : ""}${Math.round((v / prev - 1) * 100)}% from the year before` : kind;
-      return { label: y, sub: chg, segs: [{ v, cls: "s" as const, title: `$${v.toLocaleString("en-US")}` }], value: usdK(v) };
-    }),
-  });
   const buys = `<div class="fin-card"><h3>What the money buys</h3>
       <p>${rich(ctx, "These are subscription contracts. The yearly payment covers the equipment, the software licenses, cloud storage for video and evidence, warranties, and scheduled replacement of some gear. Under the 2026 contract that includes:")}</p>
       <ul class="plain">
@@ -126,13 +108,17 @@ export function privacyPage(ctx: Ctx): string {
         <li>Starting in 2027: drones that can reach a call before a patrol car, 20 pole-mounted plate readers replacing the Flock cameras, and software that drafts reports from body camera audio ${rich(ctx, "{{c:cc-packet-2026-11-17}}")}</li>
       </ul>
     </div>`;
-  const spendView = `<div class="stance-bar"><p><strong>Our view.</strong> Much of this is money well spent. Body cameras protect residents and officers alike, Tasers give officers a choice short of a gun, and a drone or a camera can do work that would otherwise take an officer the City has trouble hiring. Technology can extend a police force. The question is where and how the money is spent: what the City owns and what it rents, where residents' data is kept, who can search it, and whether each long contract is weighed in the budget next to everything else. ${anchorLink(ctx, "privacy", "stand", `Where we stand ${ICON.arrow}`, "stance-go")}</p></div>`;
+  const spendView = `<div class="stance-bar"><p><strong>Our view: keep our police local.</strong> Much of this is money well spent. Body cameras protect residents and officers alike, Tasers give officers a choice short of a gun, and a drone or a camera can do work that would otherwise take an officer the City has trouble hiring. Technology can extend a police force. The question is where and how the money is spent: what the City owns and what it rents, where residents' data is kept, who can search it, and whether each long contract is weighed in the budget next to everything else.</p><p>Keeping our police local means local control of the systems: equipment the City owns and data kept here, not cloud subscriptions on a vendor's national network. When a department's video, plate reads, and reports sit on a company's network that can be shared with agencies across the country, decisions that belong to San Angelo move to the vendor and to that network. In our view that nationalizes, and in time globalizes, the police force without any legislature voting on it. ${anchorLink(ctx, "privacy", "stand", `Where we stand ${ICON.arrow}`, "stance-go")}</p></div>`;
   const spend = `<div class="spend-stack">${spendView}${buys}
     <div class="fin-card"><h3>What SAPD pays Axon each year</h3>${axonChart}
       <p class="note">${rich(ctx, "Each contract total divided by its years of payments. Under the 2026 contract the City pays $0 in year one, then $1,019,075 a year from December 2027 through December 2033. {{c:cc-agenda-2019-10-01}} {{c:cc-packet-2020-05-19}} {{c:cc-packet-2024-08-19}} {{c:cc-packet-2026-11-17}}")}</p>
     </div>
-    <div class="fin-card"><h3>City technology budget</h3>${itChart}
-      <p class="note">${rich(ctx, "The City's Information Technology fund, which serves every department. Part of the FY2025 jump is IT staff the City moved into this fund from the General Fund, not new spending. From FY2026 to FY2027 the fund grows 21%, including software up from $740,356 to $880,800. {{c:city-budget-fy2026}} {{c:city-budget-fy2027}}")}</p>
+    <div class="fin-card"><h3>Tom Green County Sheriff's Office</h3>
+      <ul class="plain">
+        <li>${rich(ctx, "In the year ended Sept 30, 2025, Tom Green County paid Axon $120,997 in nine payments, recorded as equipment. The check register does not name the office that received it. {{c:tgc-checkruns-fy2025}}")}</li>
+        <li>${rich(ctx, "In August 2026 the Commissioners Court voted 4 to 1 to accept part of a $127,762 state grant for a vehicle theft investigator and to strip out the money for Flock cameras. The Sheriff's Office told the court it would install the cameras from its own budget. {{c:sal-2026-08-sheriff-flock}}")}</li>
+        <li>We have not yet found the County's Axon agreement, its term, or its yearly cost, so we cannot chart the Sheriff's costs over time the way we can for SAPD. We will add them when we have the records.</li>
+      </ul>
     </div>
   </div>
   <p class="note">${rich(ctx, "<b>Why these costs are hard to find.</b> Police technology is approved one contract at a time, not as a line in the yearly budget, and the budget book does not name Axon or Flock. The 2024 Axon renewal was paid from a short-term tax note, Series 2024, repaid from property taxes. The 2026 contract runs eight years, longer than any single budget; Council approved it 6 to 0 on Nov 17, 2026. {{c:cc-packet-2024-08-19}} {{c:sal-2026-11-20-axon}}")}</p>`;
@@ -161,7 +147,7 @@ ${keyPoints(ctx, [
 
 ${section({ id: "map", title: "Where the cameras are", note: "Plate readers that volunteers have reported in and around San Angelo. The map includes cameras run by any agency or business, not only SAPD.", body: map })}
 
-${section({ id: "spending", title: "What police technology costs", note: "What the money buys, what SAPD pays Axon each year, and the City's technology budget. Yearly figures are our arithmetic from the contracts and budget books.", body: spend })}
+${section({ id: "spending", title: "What police technology costs", note: "What the money buys, what SAPD pays Axon each year, and what we know so far about the Sheriff's Office. Yearly figures are our arithmetic from the contracts.", body: spend })}
 
 ${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "Our proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights })}
 
