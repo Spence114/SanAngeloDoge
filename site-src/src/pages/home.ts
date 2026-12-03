@@ -95,13 +95,13 @@ export function homePage(ctx: Ctx): string {
     <div class="rh-copy">
       <p class="keys-label">Our proposal</p>
       <h2 id="rights-h" class="sp-h">A Technology Bill of Rights for San Angelo</h2>
-      <p class="rh-lede">Technology can protect our officers and do work that is hard to hire for. It should never cost residents their rights to do it. We propose 32 rights for the City, the County, and the school district. Read them, then talk with your leaders about them.</p>
+      <p class="rh-lede">Technology can protect our officers and do work that is hard to hire for. It should never cost residents their rights to do it. We propose 34 rights for the City, the County, and the school district. Read them, then talk with your leaders about them.</p>
       <div class="hero-acts">${anchorLink(ctx, "privacy", "rights", `Review the Bill of Rights ${ICON.arrow}`, "btn btn-lg")}${anchorLink(ctx, "privacy", "leaders", `Discuss it with your leaders ${ICON.arrow}`, "btn btn-lg btn-ghost")}</div>
     </div>
     <div class="rh-list">
-      <p class="tc-kick">Five of the 32</p>
+      <p class="tc-kick">Five of the 34</p>
       ${tenList(5)}
-      ${anchorLink(ctx, "privacy", "rights", `See all 32 rights ${ICON.arrow}`, "key-go")}
+      ${anchorLink(ctx, "privacy", "rights", `See all 34 rights ${ICON.arrow}`, "key-go")}
     </div>
   </div>
 </div></section>

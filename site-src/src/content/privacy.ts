@@ -114,7 +114,7 @@ export const CONSTITUTION_INTRO = [
 export const COURTS: TimelineItem[] = [
   { d: "1983", e: "<b>United States v. Knotts.</b> Following a car on public roads with a radio beeper was not a search: \"A person travelling in an automobile on public thoroughfares has no reasonable expectation of privacy in his movements from one place to another.\" The Court left open whether \"dragnet type law enforcement practices\" would call for different rules. Courts upholding plate cameras still lean on this case. {{c:scotus-knotts,norfolk-appeal}}" },
   { d: "2012", e: "<b>United States v. Jones.</b> Attaching a GPS tracker to a car and following it for 28 days was a search. Justice Alito, writing for four justices, said \"longer term GPS monitoring in investigations of most offenses impinges on expectations of privacy.\" {{c:scotus-jones}}" },
-  { d: "2018", e: "<b>Carpenter v. United States.</b> Getting a person's historical cell phone location records was a search, and police needed a warrant. The Court said people have \"a reasonable expectation of privacy in the whole of their physical movements,\" and that seven days of records was enough to count. {{c:scotus-carpenter}}" },
+  { d: "2018", e: "<b>Carpenter v. United States.</b> Getting a person's historical cell phone location records was a search, and police needed a warrant. The Court said people have \"a reasonable expectation of privacy in the whole of their physical movements,\" that seven days of records was enough to count, and that because the records are kept on everyone, \"this newfound tracking capacity runs against everyone.\" {{c:scotus-carpenter}}" },
   { d: "2020", e: "<b>Commonwealth v. McCarthy</b> (Massachusetts high court). Four plate cameras at the ends of two bridges were not a search. But \"with enough cameras in enough locations,\" the court said, the location history from a plate reader system \"would constitute a search.\" {{c:mass-mccarthy}}" },
   { d: "Jan 2026", e: "<b>Schmidt v. City of Norfolk</b> (federal court, Virginia). A judge upheld Norfolk's Flock network, finding it did not invade a reasonable expectation of privacy because the cameras do not capture the whole of a person's movements. The residents appealed; the case was pending at the Fourth Circuit as of June 2026. {{c:norfolk-district,norfolk-appeal,ij-2024-10-21}}" },
   { d: "Mar 2026", e: "<b>United States v. Porter</b> (Fifth Circuit). Police used plate reader data to find the car of a man wanted on a warrant. The court held that using the data to locate the vehicle was not a Fourth Amendment search. The Fifth Circuit's rulings govern federal courts in Texas. Porter has asked the Supreme Court to review the case. {{c:ca5-porter-2026,tpr-2027-bills}}" },
@@ -198,14 +198,14 @@ export const RIGHTS_TEN: Array<{ k: string; v: string }> = [
   { k: "No seeing into your home without a warrant.", v: "That covers thermal cameras, radar, and other sensors. Drone cameras record only at the scene, not on the way." },
   { k: "No tracking your phone without a warrant.", v: "That covers Bluetooth, Wi-Fi, and cell signals, and location data bought from marketing companies." },
   { k: "No watching your social media without a warrant.", v: "Lawful posts are not a reason to be watched." },
-  { k: "No face recognition without a warrant.", v: "Not on City or County cameras, and not on recordings." },
+  { k: "No face or voice recognition without a warrant.", v: "Not on City or County cameras, microphones, or recordings." },
   { k: "Your data stays in San Angelo.", v: "Never sold, and never fed into outside databases without a public vote." },
   { k: "A public vote before any new surveillance tool.", v: "Every approval expires after two years unless leaders vote again." },
   { k: "A real person, cash, and paper, always.", v: "No one is shut out for not owning a smartphone." },
 ];
 
 export const RIGHTS_INTRO =
-  "We propose that the City Council, the Commissioners Court, and the San Angelo ISD board each adopt these 32 rights. Each one comes with a short note on what it means.";
+  "We propose that the City Council, the Commissioners Court, and the San Angelo ISD board each adopt these 34 rights. Each one comes with a short note on what it means.";
 
 export const RIGHTS: RightsGroup[] = [
   {
@@ -281,6 +281,11 @@ export const RIGHTS: RightsGroup[] = [
         k: "No phone tracking",
         v: "No tracking phones by their Bluetooth, Wi-Fi, or cell signals without a warrant, including with devices that imitate a cell tower.",
         x: "Your phone sends out signals all day. Bluetooth and Wi-Fi each broadcast an ID number, and sensors can log it to follow where a phone goes. A device often called a Stingray pretends to be a cell tower: every phone nearby connects to it, not just the suspect's, and gives up its location. This right says police need a warrant before tracking a phone any of these ways. {{c:eff-ssd-location,eff-sls-css}}",
+      },
+      {
+        k: "No cameras watching where we walk",
+        v: "No City or County camera routinely records people in parks, neighborhoods, sidewalks, trails, bus stops, or transit centers. A camera may guard a specific building, entrance, or piece of equipment, cover the scene of an emergency, or watch a place named in a warrant. Recordings are kept no more than 30 days unless they are tied to an incident.",
+        x: "A camera at a park or a bus stop sees the same people day after day: a mother at the playground, a worker waiting for the bus, a man walking his dog. Stored and searched, those recordings become a record of ordinary lives, the same way plate readers do for drivers. People who walk or ride the bus deserve the same privacy as people who drive. This right lets the City protect its property and respond to emergencies without keeping a standing watch over residents.",
       },
       {
         k: "No buying around a warrant",
@@ -359,9 +364,14 @@ export const RIGHTS: RightsGroup[] = [
     lede: "No new way of watching residents without a public vote and public rules.",
     rights: [
       {
-        k: "No face recognition",
-        v: "No facial, voice, or gait recognition on City or County cameras or recordings without a warrant.",
-        x: "Face recognition can put a name to almost anyone a camera sees and follow them from place to place. Voice and gait recognition do the same with how you sound and how you walk. Texas law already limits government use of AI to identify people by their faces and other body features. This right asks the City and County to show they follow it, and to require a warrant. {{c:tx-traiga}}",
+        k: "No face or voice recognition",
+        v: "No facial, voice, or gait recognition on City or County cameras, microphones, phone lines, or recordings without a warrant. No voiceprints are taken from residents who call or visit the City or County.",
+        x: "Face recognition can put a name to almost anyone a camera sees and follow them from place to place. Voice recognition does the same from the sound of your voice, whether it is picked up by a body camera, a microphone, or a recorded phone call, and gait recognition does it from the way you walk. Texas law already limits government use of AI to identify people by their faces and other body features. This right asks the City and County to show they follow it, and to require a warrant. {{c:tx-traiga}}",
+      },
+      {
+        k: "No AI watching for suspicious behavior",
+        v: "No software scans live or recorded video or audio to flag people or behavior as suspicious, such as loitering, running, or standing in a group. Automated alerts are limited to a public list of specific events, such as a stolen car's plate, a crash, or a fire. Each kind of alert is approved by a public vote, and a person reviews every alert.",
+        x: "Newer cameras come with AI that watches the picture for you. It can flag a person who stands still too long or walks the wrong way, and it can search hours of video for anyone in a red shirt. That turns every camera into a watchman that never blinks, and its guesses fall on ordinary people. This right limits automated alerts to specific, listed events, and keeps a person responsible for each one.",
       },
       {
         k: "Vote before buying",
