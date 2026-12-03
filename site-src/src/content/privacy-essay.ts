@@ -19,7 +19,7 @@ export const PRINCIPLES: Array<{ k: string; v: string; id: string }> = [
 
 export const PART_ONE_TITLE = "Why it matters";
 export const PART_ONE_NOTE =
-  "This part is my opinion, and I say so up front. It is about how the system works, not about the officers who use it. SAPD has listened to these concerns and is already making changes, as you will see in part two.";
+  "This part is my opinion, and I say so up front. It is about how the system works, not about the officers who use it.";
 
 export const NATURAL_RIGHT = [
   "The Declaration of Independence says we are \"endowed by their Creator with certain unalienable Rights,\" and that governments exist \"to secure these rights.\" Your rights come first. Government comes second, and its job is to protect them. {{c:declaration-1776}}",
@@ -86,3 +86,12 @@ export const SPEND_INTRO = [
 
 export const PART_THREE_TITLE = "What I propose";
 export const PART_THREE_NOTE = "Rules that let officers use good tools without costing you your rights, and what you can do.";
+
+/** Callout near the top of the page: the people versus the rules. The author's own account. */
+export const SAPD_NOTE = {
+  title: "A word about SAPD",
+  paras: [
+    "I have met with the Police Chief, the assistant chief, and the department's technology lead. I believe in them. They have heard these concerns, and they are doing their best to find workable solutions, including a system developed here at home. San Angelo is fortunate to have them.",
+    "But good people do not serve forever. We do not know who will hold these jobs next, or what they will do with the tools left behind. That is why limited government matters, and why the line has to be held now, while we trust the people in charge. The rules should protect us no matter who is running the system.",
+  ],
+};
