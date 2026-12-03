@@ -57,8 +57,8 @@ const PAGES: Record<Route, { title: string; desc: string; render: (ctx: Ctx) => 
   cipher: { title: "Cipher data center", desc: "The 1-gigawatt data center Cipher Digital proposes on county land near the Red Creek substation.", render: (c) => projectPage(c, "cipher") },
   beacon: { title: "Beacon data center", desc: "The Beacon data center and gas power plant proposed near Dove Creek.", render: (c) => projectPage(c, "beacon") },
   privacy: {
-    title: "Flock cameras",
-    desc: "What San Angelo bought from Flock in 2025, how plate cameras and police drones work, and our proposed Technology Bill of Rights.",
+    title: "Police cameras and the right to be let alone",
+    desc: "Why warrantless plate cameras conflict with the Fourth Amendment, where San Angelo's cameras are, what SAPD spends on Axon, and a proposed Technology Bill of Rights.",
     render: privacyPage,
   },
   reports: {
