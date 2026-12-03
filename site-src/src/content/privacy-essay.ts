@@ -34,7 +34,7 @@ export const PATTERN = [
   "One photo of your car says little. Hundreds of them show where you sleep, work, and worship, which doctor you see, who you visit, and when you get home. Intelligence agencies call this a pattern of life. In Norfolk, Virginia, the city's cameras photographed one retired Navy veteran's car 475 times in four months. He was not suspected of anything. {{c:courthouse-norfolk-2026}}",
   "Justice Sonia Sotomayor warned that tracking a car can reveal a person's \"familial, political, professional, religious, and sexual associations,\" and that knowing the government may be watching makes people careful about what they say and who they meet. {{c:scotus-jones}}",
   "Imagine the police recorded every phone call in San Angelo and kept the tapes in case a crime came up later. Nobody would call that good police work. Plate cameras do to where we go what a wiretap does to what we say. They record everybody so a few can be flagged later.",
-  "And the records get misused, and they travel. A review of more than 12 million Flock searches found police running searches tied to protests. In Texas, deputies searched for a woman who had an abortion, according to 404 Media. Flock says more than 6,000 agencies share data on its network. {{c:eff-2025-11-protests,404media-2025-05-29,investigatetv-2026-11-09}}",
+  "And the records get misused, and they travel. A review of more than 12 million Flock searches found police running searches tied to protests. Flock says more than 6,000 agencies share data on its network. {{c:eff-2025-11-protests,investigatetv-2026-11-09}}",
 ];
 
 export const FOURTH_LEAD = "The Fourth Amendment, word for word:";

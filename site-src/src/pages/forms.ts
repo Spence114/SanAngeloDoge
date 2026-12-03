@@ -281,7 +281,7 @@ export function tipsPage(ctx: Ctx): string {
 
   return `${pageHead({
     eyebrow: "Tip line",
-    title: "Report waste, wrongdoing, or an error",
+    title: "Share a tip or flag an error",
     lede: "If you work for a local government, do business with one, or saw something, tell us. Spotted a wrong number on this site? Send that here too. We check everything against the public record before anything is published, and we never publish your name without your permission.",
   })}
 <section class="sec"><div class="wrap sec-in"><div class="two-col">${form}<div class="side">

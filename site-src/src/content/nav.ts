@@ -43,7 +43,7 @@ export const ISSUES: NavGroup = {
   covers: ["data-centers", "skybox", "cipher", "beacon", "privacy"],
   items: [
     { route: "data-centers", label: "Data centers", desc: "Three proposals near San Angelo, and who decides", icon: "server" },
-    { route: "privacy", label: "Police cameras", desc: "Plate cameras, drones, and what we propose", icon: "camera" },
+    { route: "privacy", label: "Police cameras", desc: "Plate cameras, drones, and what I propose", icon: "camera" },
     { route: "saisd", anchor: "bonds", label: "School bonds", desc: "$385M borrowed in 2025, repaid through 2055", icon: "bond" },
   ],
 };
@@ -68,11 +68,10 @@ export const MORE: NavGroup = {
   icon: "about",
   covers: ["questions", "alerts", "appraisal-check", "reports", "tips", "about"],
   items: [
-    { route: "questions", label: "Open Questions", desc: "What the record does not answer yet", icon: "question" },
     { route: "alerts", label: "Zoning alerts", desc: "Know about a zoning change near you", icon: "alert" },
     { route: "appraisal-check", label: "Appraisal check", desc: "Is your property value fair? Coming 2027", icon: "appraisal" },
     { route: "reports", label: "Reports", desc: "Our analysis, as PDFs", icon: "reports" },
-    { route: "tips", label: "Tip line", desc: "Report waste, wrongdoing, or an error", icon: "doc" },
+    { route: "tips", label: "Tip line", desc: "Share a tip or flag an error", icon: "doc" },
     { route: "about", label: "Who we are", desc: "Who runs this site and how we check facts", icon: "about" },
   ],
 };

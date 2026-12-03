@@ -59,7 +59,7 @@ export const MODULES: Module[] = [
   { name: "Public records archive", what: "Every agenda, budget, and audit we use, saved with its date and source link, so a page that changes or disappears stays on record.", status: "Planned" },
   { name: "Zoning alerts", what: "An agent picks up every zoning case the City posts, reads it into the database, and emails each subscriber by distance from their home: 250 feet, 1,000 feet, half a mile, or the whole city.", status: "Sign-up open" },
   { name: "Monthly summary", what: "Facts only: what changed, what is coming up, and what is trending, with a link to each source. Could be agent run, like the alerts.", status: "Considering" },
-  { name: "Records requests", what: "Targeted public information requests for what governments do not publish, with each request and answer logged.", status: "Planned" },
+  { name: "Records requests", what: "Public information requests for records that are not online, with each request and answer logged.", status: "Planned" },
   { name: "Appraisal check", what: "Compare your home's appraised value with your neighborhood's, so you know whether a protest is worth filing.", status: "Planned", when: "Spring 2027" },
   { name: "Economy and business view", what: "Jobs, industries, and growth, plus the large needs a business would want to know about, such as the water plant, with their costs.", status: "Planned" },
 ];

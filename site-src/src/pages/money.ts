@@ -44,7 +44,7 @@ export function debtPage(ctx: Ctx): string {
   const { summary, debtTable, debtSide } = finParts(ctx);
   const notVoted = `<div class="callout"><b>Not all debt goes to a vote.</b> ${rich(
     ctx,
-    "Bonds need an election. Certificates of obligation and tax notes do not: the City or County publishes a notice, and an election is required only if at least 5% of registered voters sign a petition. {{c:tx-lgc-271-049}} Since 2020 the City has issued certificates of obligation in 2020, 2022, 2023, and 2024, and tax notes in 2023, 2025, and 2026. <span class=\"unv\">We are matching each issue to the debt still owed, to show how much was voted on.</span> {{c:city-record-review}}",
+    "Bonds need an election. Certificates of obligation and tax notes do not: the City or County publishes a notice, and an election is required only if at least 5% of registered voters sign a petition. {{c:tx-lgc-271-049}} Since 2020 the City has issued certificates of obligation in 2020, 2022, 2023, and 2024, and tax notes in 2023, 2025, and 2026. <span class=\"unv\">I am matching each issue to the debt still owed, to show how much was voted on.</span> {{c:city-record-review}}",
   )}</div>`;
   return `<div class="pg-wide">${pageHead({
     eyebrow: "Money",
@@ -68,7 +68,7 @@ ${section({ id: "who", title: "By government", body: `<div class="fin-grid one">
 ${moreHead()}
 ${section({ id: "history", fold: true, title: "Twenty years of debt", note: "How each government's debt grew since 2005, and the payoff schedule.", body: `<div class="fin-card">${debtTotalChart(ctx)}</div><div class="fin-card">${debtHistory(ctx)}</div>` })}
 ${section({ id: "purpose", fold: true, title: "What the debt pays for", note: "Roads, water, buildings, schools, and refinanced older debt.", body: debtPurpose(ctx) })}
-${section({ id: "vote", fold: true, title: "Debt that skips a vote", note: "Certificates of obligation and tax notes need no election.", body: notVoted })}
+${section({ id: "vote", fold: true, title: "Debt approved without an election", note: "How certificates of obligation and tax notes work.", body: notVoted })}
 ${section({ id: "table", fold: true, title: "The numbers in a table", note: "Owed, interest, this year's payment, and the last payment.", body: `${summary}${debtTable}<div class="fin-notes"><p class="note">${rich(ctx, CITY_DEBT_NOTE)}</p><p class="note">${rich(ctx, "The history chart uses the Texas Bond Review Board's figures as of each Aug 31. Its County payoff line predates the County's Sept 2025 refunding. {{c:brb-tgc,county-afr-2025}}")}</p></div>` })}
 
 ${nextStep(ctx, { step: "Up next", title: "Your taxes", text: "Why a lower tax rate can still mean a bigger bill.", route: "taxes", label: "Next: taxes" })}</div>`;
@@ -98,7 +98,7 @@ export function taxesPage(ctx: Ctx): string {
       <p class="ss-d">The rate went <b>down</b> from last year, but it is <b>3.8% above</b> break-even, so the County collects more from the same properties.${rich(ctx, " {{c:our-analysis}}")}</p>
     </div>
   </div>
-  <p class="note">The City and San Angelo ISD publish the same figures each year. We are adding them.</p>`;
+  <p class="note">The City and San Angelo ISD publish the same figures each year, and I am adding them.</p>`;
 
   return `<div class="pg-wide">${pageHead({
     eyebrow: "Money",

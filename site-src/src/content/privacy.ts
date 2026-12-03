@@ -82,7 +82,6 @@ export const SUPPORTERS = [
 export const CRITICS = [
   "The cameras record every passing car, not only suspects, and the records can be searched without a warrant. That is the claim in a federal lawsuit against Norfolk, Virginia. {{c:ij-2024-10-21}}",
   "Several cities learned their data was shared more widely than they knew, and audits found local searches that appeared to be for immigration enforcement. {{c:npr-2026-02-17}}",
-  "In Texas, sheriff's deputies searched the network for the car of a woman who had an abortion, according to a 404 Media report. {{c:404media-2025-05-29,npr-2026-02-17}}",
   "At least 30 local governments turned off Flock cameras or canceled contracts between the start of 2025 and February 2026. {{c:npr-2026-02-17}}",
 ];
 
