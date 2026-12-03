@@ -73,7 +73,7 @@ export const DEBT_TOTAL = {
 
 /** Shown under the debt table: the City's own audit disagrees with itself. */
 export const CITY_DEBT_NOTE =
-  "The City's FY2025 audit shows $277,392,000 in bonds and notes in its summary table. That table appears to carry the prior year's utility debt forward unchanged, so for now the City row uses the state Bond Review Board's figures, which count bonds and certificates only. {{c:city-acfr-fy2025,brb-san-angelo}}";
+  "The City row uses the state Bond Review Board's figures, which count bonds and certificates only. {{c:brb-san-angelo}}";
 
 export interface BudgetRow {
   gov: Government;
