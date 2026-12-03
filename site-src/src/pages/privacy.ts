@@ -12,8 +12,6 @@ import {
   RIGHTS_INTRO,
   RIGHTS_NOTE,
   RIGHTS_PREFACE,
-  SAPD_CALLOUT,
-  SAPD_MEETINGS,
   STANCE,
   STANCE_AFTER,
   TECH_TIMELINE,
@@ -40,6 +38,7 @@ import {
   PATTERN,
   PRINCIPLES,
   PRINCIPLES_TITLE,
+  SAPD_NOTE,
   SPEND_INTRO,
   VOICES,
 } from "../content/privacy-essay.ts";
@@ -55,6 +54,8 @@ function partHead(n: string, title: string, note: string): string {
 }
 
 export function privacyPage(ctx: Ctx): string {
+  const sapdNote = () => `<div class="aside-box sapd sapd-note"><h3>${SAPD_NOTE.title}</h3>${SAPD_NOTE.paras.map((p) => `<p>${p}</p>`).join("")}<p class="note">My own account of these meetings.</p></div>`;
+
   const principles = () => `<ol class="principles">${PRINCIPLES.map(
     (p, i) => `<li><span class="pr-n mono">${i + 1}</span><p>${anchorLink(ctx, "privacy", p.id, `<b>${p.k}</b>`)} ${p.v}</p></li>`,
   ).join("")}</ol>`;
@@ -86,10 +87,7 @@ export function privacyPage(ctx: Ctx): string {
   const build = () => `${prose(ctx, [BUILD_INTRO, STANCE[2], STANCE[3]])}
     <h3 class="sub-h">How a local system would work</h3>
     ${plan}
-    ${prose(ctx, STANCE_AFTER)}
-    <h3 class="sub-h">Working with SAPD</h3>
-    ${prose(ctx, [SAPD_CALLOUT.paras[0], SAPD_MEETINGS[0], SAPD_MEETINGS[1], SAPD_CALLOUT.paras[1]])}
-    <p class="note">${SAPD_CALLOUT.note} The rest is my own account of the meetings. I build AI systems and am helping SAPD decide how to choose a local company to build this system. ${anchorLink(ctx, "about", "disclosure", "Read the disclosure")}</p>`;
+    ${prose(ctx, STANCE_AFTER)}`;
 
   // Police technology spending. Per-year figures are our arithmetic from the contract totals and payment schedules.
   const axonChart = hbars({
@@ -157,7 +155,7 @@ export function privacyPage(ctx: Ctx): string {
     meta: [`Updated ${SITE.updated}`],
   })}
 
-${section({ id: "principles", title: PRINCIPLES_TITLE, body: principles() })}
+${section({ id: "principles", title: PRINCIPLES_TITLE, body: `${principles()}${sapdNote()}` })}
 
 ${partHead("Part one", PART_ONE_TITLE, PART_ONE_NOTE)}
 
