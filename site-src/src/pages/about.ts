@@ -22,7 +22,7 @@ ${section({ id: "who", title: "Who runs it", body: prose(ctx, WHO) })}
 ${section({
   id: "disclosure",
   title: "Disclosure",
-  body: `${prose(ctx, DISCLOSURE)}<div class="disc-acts">${anchorLink(ctx, "privacy", "stand", `Read the Flock cameras discussion ${ICON.arrow}`, "more")}<a class="btn-mosir" href="https://mosir.ai" target="_blank" rel="noopener">Mosir.ai ${ICON.out}</a></div>`,
+  body: `${prose(ctx, DISCLOSURE)}<div class="disc-acts">${anchorLink(ctx, "privacy", "stand", `Read the police cameras discussion ${ICON.arrow}`, "more")}<a class="btn-mosir" href="https://mosir.ai" target="_blank" rel="noopener">Mosir.ai ${ICON.out}</a></div>`,
   band: true,
 })}
 

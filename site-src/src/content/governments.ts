@@ -85,7 +85,7 @@ export const GOV_PAGES: Record<GovId, GovPage> = {
     related: [
       { route: "debt", label: "City debt", desc: "How it grew and what it pays for", icon: "debt" },
       { route: "budgets", label: "City budget", desc: "This year's plan and last year's gap", icon: "budget" },
-      { route: "privacy", label: "Flock cameras", desc: "The City's plate camera contract", icon: "camera" },
+      { route: "privacy", label: "Police cameras", desc: "The City's police camera and drone contracts", icon: "camera" },
       { route: "skybox", label: "Skybox data center", desc: "Proposed on city-owned land", icon: "server" },
       { route: "devcorp", label: "Development Corporation", desc: "The City's half-cent sales tax", icon: "devcorp" },
       { route: "alerts", label: "Zoning alerts", desc: "City zoning changes near you", icon: "alert" },

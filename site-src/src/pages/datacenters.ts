@@ -120,7 +120,7 @@ ${section({
 
 ${reportsFor(ctx, byTopic("data-centers"))}
 
-${nextStep(ctx, { step: "Up next", title: "The police cameras", text: "What the City bought, how it works, and what we propose.", route: "privacy", label: "Next: Flock cameras" })}`;
+${nextStep(ctx, { step: "Up next", title: "The police cameras", text: "What the City bought, how it works, and what we propose.", route: "privacy", label: "Next: Police cameras" })}`;
 }
 
 export function projectPage(ctx: Ctx, id: ProjectId): string {

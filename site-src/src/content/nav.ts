@@ -8,7 +8,7 @@ export interface NavItem {
   icon: IconName;
   anchor?: string;
   tone?: "city" | "county" | "saisd" | "ink";
-  /** Position in the guided path (Debt 1 through Flock cameras 5). */
+  /** Position in the guided path (Debt 1 through Police cameras 5). */
   step?: number;
 }
 
@@ -43,7 +43,7 @@ export const ISSUES: NavGroup = {
   covers: ["data-centers", "skybox", "cipher", "beacon", "privacy"],
   items: [
     { route: "data-centers", label: "Data centers", desc: "Three proposals near San Angelo, and who decides", icon: "server" },
-    { route: "privacy", label: "Flock cameras", desc: "Police plate cameras, and what we propose", icon: "camera" },
+    { route: "privacy", label: "Police cameras", desc: "Plate cameras, drones, and what we propose", icon: "camera" },
     { route: "saisd", anchor: "bonds", label: "School bonds", desc: "$385M borrowed in 2025, repaid through 2055", icon: "bond" },
   ],
 };

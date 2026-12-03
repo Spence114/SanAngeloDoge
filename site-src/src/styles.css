@@ -1501,3 +1501,22 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 
 .spend-stack { display: flex; flex-direction: column; gap: 16px; }
 .spend-stack .fin-card .note { max-width: 90ch; }
+
+/* Police cameras page: parts, principles, the Fourth Amendment quote, objections */
+.part-head { padding-top: clamp(40px, 6vw, 72px); padding-bottom: 4px; border-top: 1px solid var(--line-2); margin-top: clamp(16px, 3vw, 32px); }
+.part-head .part-k { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.part-head .part-t { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.018em; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.1; margin-top: 6px; }
+.part-head .part-n { margin-top: 10px; max-width: 64ch; color: var(--ink-2); font-size: 16.5px; }
+.principles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; max-width: 72ch; }
+.principles li { display: flex; gap: 14px; align-items: baseline; }
+.principles .pr-n { flex: none; width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 13px; transform: translateY(4px); }
+.principles p { font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+.principles a { color: var(--ink); text-decoration: none; }
+.principles a:hover b { text-decoration: underline; }
+.pq { margin: 22px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--accent); max-width: 64ch; }
+.pq p { font-family: var(--f-display, Georgia, serif); font-size: clamp(19px, 2.2vw, 22px); line-height: 1.5; color: var(--ink); }
+.pq cite { display: block; margin-top: 10px; font-style: normal; font-size: 13.5px; color: var(--ink-3); }
+.objs { display: flex; flex-direction: column; gap: 22px; max-width: 68ch; }
+.obj h3 { font-size: 19px; }
+.obj p { margin-top: 6px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.tl li.next { background: none; color: inherit; }
