@@ -128,5 +128,5 @@ ${section({ id: "records", fold: true, title: "Where to find records", note: "Wh
 <section class="sec"><div class="wrap sec-in"><div class="sec-h"><div class="sec-t"><h2>Related</h2></div></div>${tiles(ctx, g.related)}
 <p class="sub-h gov-others">Other governments</p>${tiles(ctx, others.map((x) => ({ route: x.id, label: x.short === "SAISD" ? "San Angelo ISD" : x.name, desc: "", icon: x.icon, tone: x.tone })), "t-small")}</div></section>
 
-${nextStep(ctx, { title: "Questions I am looking into", text: "A few things the record does not spell out yet, and who can answer them.", route: "questions", label: "See the questions" })}`;
+${nextStep(ctx, { title: "Know something I should look into?", text: "Share a tip, or let me know if something on this site is wrong.", route: "tips", label: "Use the tip line" })}`;
 }

@@ -232,7 +232,7 @@ export const GOV_PAGES: Record<GovId, GovPage> = {
     find: [{ label: "CivicClerk: board agendas and packets", url: "https://sanangelotx.portal.civicclerk.com/" }],
     related: [
       { route: "city", label: "City of San Angelo", desc: "The City that created it", icon: "city", },
-      { route: "questions", label: "Questions", desc: "What I am looking into", icon: "question" },
+      { route: "budgets", label: "Budgets", desc: "What each government plans to spend", icon: "budget" },
     ],
     extra: "devcorp",
   },

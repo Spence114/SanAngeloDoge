@@ -68,7 +68,6 @@ export const MORE: NavGroup = {
   icon: "about",
   covers: ["questions", "alerts", "appraisal-check", "reports", "tips", "about"],
   items: [
-    { route: "questions", label: "Questions", desc: "What I am looking into", icon: "question" },
     { route: "alerts", label: "Zoning alerts", desc: "Know about a zoning change near you", icon: "alert" },
     { route: "appraisal-check", label: "Appraisal check", desc: "Is your property value fair? Coming 2027", icon: "appraisal" },
     { route: "reports", label: "Reports", desc: "Our analysis, as PDFs", icon: "reports" },
