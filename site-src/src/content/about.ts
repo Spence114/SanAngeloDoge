@@ -17,7 +17,7 @@ export const STANDARDS: Fact[] = [
   { k: "Sources", v: "Figures come from public records: adopted budgets, audits, state debt reports, agendas and minutes, permit filings, and company filings. Each figure links to its source or names it." },
   { k: "Pink", v: "Pink marks anything not yet verified against a source document: estimates, projections, company statements, and items from news coverage.", unv: true },
   { k: "Same rules for all", v: "The four governments get the same scrutiny and the same format." },
-  { k: "Privacy", v: "We hold that privacy is a human right. It shapes how we handle your information and how we cover surveillance. Our position on plate cameras and our proposed Technology Bill of Rights are on the [[privacy|Flock cameras page]]." },
+  { k: "Privacy", v: "I hold that privacy is a natural right. It shapes how this site handles your information and how it covers surveillance. My position on plate cameras and the proposed Technology Bill of Rights are on the [[privacy|police cameras page]]." },
   { k: "Data and opinion apart", v: "Data pages stick to the record. Analysis and opinion are labeled as such and kept apart." },
   { k: "Conflicts shown", v: "When two official documents disagree, we show both and list the question for the office that published them." },
   { k: "Corrections", v: "Errors are fixed and logged below with the date." },

@@ -94,7 +94,7 @@ export function govPage(ctx: Ctx, id: GovId): string {
   <div class="find">${g.find.map((f) => `<a class="find-a" href="${esc(f.url)}" target="_blank" rel="noopener">${f.label} ${ICON.out}</a>`).join("")}</div>`;
 
   const qBlock = qs.length
-    ? `<div class="qgrid">${qs.map((q) => questionCard(ctx, q, false)).join("")}</div><p class="note">We send each question to the office named. Their answer is posted here as given. <a href="${href(ctx, "questions")}">All open questions</a></p>`
+    ? `<div class="qgrid">${qs.map((q) => questionCard(ctx, q, false)).join("")}</div><p class="note">Each question goes to the office named, and the answer is shared here as given. <a href="${href(ctx, "questions")}">All questions</a></p>`
     : "";
 
   const extra = g.extra === "bonds" ? schoolSections(ctx) + bondsSection(ctx) : g.extra === "appraisal" ? appraisalSection(ctx) : g.extra === "devcorp" ? devcorpSection(ctx) : "";
@@ -103,7 +103,6 @@ export function govPage(ctx: Ctx, id: GovId): string {
   const isSchool = g.extra === "bonds";
   const extraOpen = g.extra === "appraisal" ? appraisalSection(ctx) : "";
   const extraFolds = isSchool ? schoolSections(ctx) + bondsSection(ctx) : g.extra === "devcorp" ? devcorpSection(ctx) : "";
-  const missing = g.records.filter((r) => r.status !== "yes").length;
 
   return `<header class="phead wrap gov-head tone-${g.tone}">
   <nav class="crumbs" aria-label="Breadcrumb"><span>Governments</span><span aria-hidden="true">/</span><span>${g.short}</span></nav>
@@ -123,11 +122,11 @@ ${extraOpen}
 ${moreHead()}
 ${watchMore ? section({ id: "more", fold: true, title: "More to know", note: g.watch.slice(3).map((w, i) => (i ? w.k.charAt(0).toLowerCase() + w.k.slice(1) : w.k)).join(", ") + ".", body: watchMore }) : ""}
 ${extraFolds}
-${qs.length ? section({ id: "questions", fold: true, title: `Open questions (${qs.length})`, note: "What the record does not answer yet, and who can answer it.", body: qBlock }) : ""}
-${section({ id: "records", fold: true, title: missing ? `Records: ${missing} missing or partial` : "Records", note: "What they post online, what is missing, and where to find it.", body: records })}
+${qs.length ? section({ id: "questions", fold: true, title: `Questions I am looking into (${qs.length})`, note: "What the record does not spell out yet, and who can answer it.", body: qBlock }) : ""}
+${section({ id: "records", fold: true, title: "Where to find records", note: "What is posted online, and where to find it.", body: records })}
 
 <section class="sec"><div class="wrap sec-in"><div class="sec-h"><div class="sec-t"><h2>Related</h2></div></div>${tiles(ctx, g.related)}
 <p class="sub-h gov-others">Other governments</p>${tiles(ctx, others.map((x) => ({ route: x.id, label: x.short === "SAISD" ? "San Angelo ISD" : x.name, desc: "", icon: x.icon, tone: x.tone })), "t-small")}</div></section>
 
-${nextStep(ctx, { title: "What the record leaves out", text: "Every open question for every local government, with who can answer it.", route: "questions", label: "See all open questions" })}`;
+${nextStep(ctx, { title: "Questions I am looking into", text: "A few things the record does not spell out yet, and who can answer them.", route: "questions", label: "See the questions" })}`;
 }

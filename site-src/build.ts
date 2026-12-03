@@ -42,10 +42,10 @@ const PAGES: Record<Route, { title: string; desc: string; render: (ctx: Ctx) => 
   debt: { title: "Debt", desc: "What the City, County, and San Angelo ISD owe, how it grew, what it pays for, and when it is paid off.", render: debtPage },
   taxes: { title: "Taxes", desc: "Property tax rates for San Angelo, and why a lower rate can still mean a bigger bill.", render: taxesPage },
   budgets: { title: "Budgets", desc: "This year's budgets for the City, County, and San Angelo ISD, and the big costs coming.", render: budgetsPage },
-  questions: { title: "Open Questions", desc: "What the public record does not answer yet, who can answer it, and their replies.", render: questionsPage },
-  city: { title: "City of San Angelo", desc: "The City of San Angelo's debt, budget, taxes, records, and open questions.", render: (c) => govPage(c, "city") },
-  county: { title: "Tom Green County", desc: "Tom Green County's debt, budget, taxes, records, and open questions.", render: (c) => govPage(c, "county") },
-  saisd: { title: "San Angelo ISD", desc: "San Angelo ISD's debt, the 2025 school bonds, spending per student, records, and open questions.", render: (c) => govPage(c, "saisd") },
+  questions: { title: "Questions", desc: "A few things the public record does not spell out yet, who can answer them, and their replies.", render: questionsPage },
+  city: { title: "City of San Angelo", desc: "The City of San Angelo's debt, budget, taxes, and where to find its records.", render: (c) => govPage(c, "city") },
+  county: { title: "Tom Green County", desc: "Tom Green County's debt, budget, taxes, and where to find its records.", render: (c) => govPage(c, "county") },
+  saisd: { title: "San Angelo ISD", desc: "San Angelo ISD's debt, the 2025 school bonds, spending per student, and where to find its records.", render: (c) => govPage(c, "saisd") },
   appraisal: { title: "Appraisal District", desc: "What the Tom Green County Appraisal District does, its budget, its records, and our coming appraisal check.", render: (c) => govPage(c, "appraisal") },
   devcorp: { title: "Development Corporation", desc: "The City of San Angelo Development Corporation's half-cent sales tax and where it goes.", render: (c) => govPage(c, "devcorp") },
   "data-centers": {
@@ -74,7 +74,7 @@ const PAGES: Record<Route, { title: string; desc: string; render: (ctx: Ctx) => 
   about: { title: "About", desc: "Who runs San Angelo DOGE, what we're building, how to sponsor it, and how we work.", render: aboutPage },
   alerts: { title: "Zoning alerts", desc: "Get an email when a zoning change is proposed near your home, at the distance you choose: 250 feet, 1,000 feet, half a mile, or the whole city.", render: alertsPage },
   "appraisal-check": { title: "Appraisal check", desc: "Coming in 2027: see if your property value is in line with similar properties nearby, before the protest deadline. Join the list for early access.", render: appraisalCheckPage },
-  tips: { title: "Tip line", desc: "Report waste, wrongdoing, or an error in our data.", render: tipsPage },
+  tips: { title: "Tip line", desc: "Share a tip, or let me know if something on the site is wrong.", render: tipsPage },
 };
 
 /** Render a page body followed by its numbered Sources list. */

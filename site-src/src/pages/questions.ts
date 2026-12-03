@@ -19,21 +19,21 @@ export function questionsPage(ctx: Ctx): string {
   </div>`;
 
   return `${pageHead({
-    eyebrow: "Open Questions",
-    title: "What the record does not answer yet",
-    lede: "Each card is a question the public record leaves open, with what the record shows and who can answer it. We send each one to that office and post the answer as given.",
+    eyebrow: "Questions",
+    title: "Questions I am looking into",
+    lede: "A few things the public record does not spell out yet. For each one, here is what the record shows and which office can answer. I will ask, and share what I learn.",
     meta: [`Updated ${SITE.updated}`],
   })}
 
 ${keyPoints(ctx, [
   { kicker: "Open", big: String(QUESTIONS.length), text: "Questions on the list.", tone: "ink" },
-  { kicker: "Answered", big: String(count("Answered") + count("Resolved")), text: "Answers received so far. We post each one in full.", tone: "saisd" },
-  { kicker: "How it works", big: "Ask, then post", text: "We send each question to the office named and give it time to reply.", tone: "city" },
+  { kicker: "Answered", big: String(count("Answered") + count("Resolved")), text: "Answers received so far, shared in full.", tone: "saisd" },
+  { kicker: "How it works", big: "Ask, then share", text: "Each question goes to the office named, with time to reply.", tone: "city" },
 ], "Where it stands")}
 
 <section class="sec"><div class="wrap sec-in">
   ${filters}
   <div class="qgrid" data-qgrid>${QUESTIONS.map((q) => `<div class="qwrap" data-gov="${q.gov.join(" ")}">${questionCard(ctx, q)}</div>`).join("")}</div>
-  <p class="note">Pink cards rest on our own review of the records and are being rechecked against each document. Know the answer, or have a record that settles one? Use the <a href="${href(ctx, "tips")}">tip line</a>.</p>
+  <p class="note">Know the answer, or have a record that settles one? Use the <a href="${href(ctx, "tips")}">tip line</a>.</p>
 </div></section>`;
 }

@@ -44,10 +44,10 @@ const STEPS: Step[] = [
   {
     icon: "camera",
     tone: "ink",
-    big: "Police now use cameras that read license plates.",
-    text: "Council approved them 7 to 0 in October 2025. We think the City should own the system and keep the data here. {{c:cc-minutes-2025-10-07}}",
+    big: "Police are moving to a new camera system.",
+    text: "In November 2026 Council approved an eight-year, $8.8 million Axon contract that includes 20 plate cameras. I believe the City should own the system and keep the data here. {{c:cc-packet-2026-11-17,sal-2026-11-20-axon}}",
     route: "privacy",
-    label: "See the facts and our view",
+    label: "See the facts and my view",
   },
 ];
 
@@ -93,9 +93,9 @@ export function homePage(ctx: Ctx): string {
 <section class="sec rights-home" id="rights" aria-labelledby="rights-h"><div class="wrap sec-in">
   <div class="rh-grid">
     <div class="rh-copy">
-      <p class="keys-label">Our proposal</p>
+      <p class="keys-label">My proposal</p>
       <h2 id="rights-h" class="sp-h">A Technology Bill of Rights for San Angelo</h2>
-      <p class="rh-lede">Technology can protect our officers and do work that is hard to hire for. It should never cost residents their rights to do it. We propose 34 rights for the City, the County, and the school district. Read them, then talk with your leaders about them.</p>
+      <p class="rh-lede">Technology can protect our officers and do work that is hard to hire for. It should never cost residents their rights to do it. I propose 34 rights for the City, the County, and the school district. Read them, then talk with your leaders about them.</p>
       <div class="hero-acts">${anchorLink(ctx, "privacy", "rights", `Review the Bill of Rights ${ICON.arrow}`, "btn btn-lg")}${anchorLink(ctx, "privacy", "leaders", `Discuss it with your leaders ${ICON.arrow}`, "btn btn-lg btn-ghost")}</div>
     </div>
     <div class="rh-list">
@@ -107,7 +107,7 @@ export function homePage(ctx: Ctx): string {
 </div></section>
 
 <section class="sec band" aria-labelledby="govs-h"><div class="wrap sec-in">
-  <div class="sec-h"><div class="sec-t"><h2 id="govs-h">Look up a local government</h2><p>One page each, with its key numbers and what is missing from its records.</p></div></div>
+  <div class="sec-h"><div class="sec-t"><h2 id="govs-h">Look up a local government</h2><p>One page each, with its key numbers, what to know, and where to find its records.</p></div></div>
   ${tiles(ctx, GOVERNMENTS.items, "t5")}
 </div></section>
 

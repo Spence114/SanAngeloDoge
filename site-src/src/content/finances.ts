@@ -73,7 +73,7 @@ export const DEBT_TOTAL = {
 
 /** Shown under the debt table: the City's own audit disagrees with itself. */
 export const CITY_DEBT_NOTE =
-  "The City's FY2025 audit lists $277,392,000 in bonds and notes in its summary table, but that table repeats the prior year's utility debt unchanged. Until the City resolves the difference, the City row uses the state Bond Review Board's figures, which count bonds and certificates only. {{c:city-acfr-fy2025,brb-san-angelo}}";
+  "The City's FY2025 audit shows $277,392,000 in bonds and notes in its summary table. That table appears to carry the prior year's utility debt forward unchanged, so for now the City row uses the state Bond Review Board's figures, which count bonds and certificates only. {{c:city-acfr-fy2025,brb-san-angelo}}";
 
 export interface BudgetRow {
   gov: Government;
@@ -93,7 +93,7 @@ export const BUDGETS: BudgetRow[] = [
     year: "FY2027",
     revenue: 104_075_985,
     spending: 104_075_985,
-    note: "Balanced on paper when adopted. Spending added by Council votes during the year is not in this figure. Last year's budget (FY2026), after revisions, spent $6.1 million more than it took in. Adopted Sep 15, 2026, 7-0. {{c:city-budget-fy2027,cc-minutes-2026-09-15}}",
+    note: "Balanced as adopted. Spending Council adds during the year is not in this figure. Last year's budget (FY2026), after revisions, spent $6.1 million more than it took in. Adopted Sep 15, 2026, 7-0. {{c:city-budget-fy2027,cc-minutes-2026-09-15}}",
     source: "City FY2027 adopted budget",
     cite: ["city-budget-fy2027"],
   },
@@ -237,7 +237,7 @@ export const ALSO_ON_THE_BOOKS: Array<Fact & { who: string; fig: string }> = [
 export const MEDIAN_HOME = { taxable: 212_830, prior: 207_300, cityBill: 1691.36 };
 
 export const APPRAISAL_NOTE =
-  "The Tom Green County Appraisal District's 2027 proposed budget is $3,924,849, up 3.1% from its 2026 budget as presented. The taxing units pay it in proportion to their levies. Its 2027 budget includes no debt payments; we have not yet checked its audit. {{c:tgcad-budget-2027,tgcad-agenda-2025-09-11,tgcad-impact-2027}}";
+  "The Tom Green County Appraisal District's 2027 proposed budget is $3,924,849, up 3.1% from its 2026 budget as presented. The taxing units pay it in proportion to their levies. Its 2027 budget includes no debt payments. {{c:tgcad-budget-2027,tgcad-agenda-2025-09-11,tgcad-impact-2027}}";
 
 // Principal outstanding at each Aug 31, from the Texas Bond Review Board issuer pages
 // (City 3224, County 3600, SAISD 3225). FY2005 to FY2025 are reported. FY2026 onward is
