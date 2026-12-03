@@ -22,40 +22,34 @@ export const PART_ONE_NOTE =
   "This part is my opinion, and I say so up front. It is about how the system works, not about the officers who use it. SAPD has listened to these concerns and is already making changes, as you will see in part two.";
 
 export const NATURAL_RIGHT = [
-  "The Declaration of Independence says we are \"endowed by their Creator with certain unalienable Rights,\" and that governments exist \"to secure these rights.\" In other words, your rights come first. Government comes second, and its job is to protect them. {{c:declaration-1776}}",
-  "That matters. A right the government gives you, the government can take back. A right that comes from God cannot be taken away. It can only be ignored or violated. The Ninth Amendment backs this up: the rights listed in the Constitution are not the only ones you have. Texas says the same thing at the end of its own Bill of Rights. {{c:us-const-9a,tx-const-1-29}}",
-  "Privacy is one of the oldest of these rights. In 1762 the King's men broke into a London writer's home and hauled off his papers. The court ruled against them: \"every invasion of private property, be it ever so minute, is a trespass.\" America's Founders knew that case well. {{c:entick-1765}}",
-  "Free-market thinkers in the tradition of Ludwig von Mises start in the same place. You own yourself. Your property, your papers, and your comings and goings belong to you, not to the state. And government has no powers of its own. It only has what free people could hand it. {{c:mises-free-market-2000,bastiat-law}}",
-  "Here is a simple test. Could your neighbor follow your car everywhere, snap a picture at every corner, and keep a file on you? Of course not. We would call that stalking. If no citizen has that right, no citizen can hand it to the government. A badge does not create a right that nobody has.",
-  "Judge Andrew Napolitano says privacy \"is not a privilege granted by government.\" Ron Paul called it \"the essence of liberty.\" I agree. {{c:napolitano-2026-08-18,ronpaul-1999}}",
+  "The Declaration of Independence says we are \"endowed by their Creator with certain unalienable Rights,\" and that governments exist \"to secure these rights.\" Your rights come first. Government comes second, and its job is to protect them. {{c:declaration-1776}}",
+  "A right the government gives you, the government can take back. A right that comes from God can only be respected or violated. The Ninth Amendment and the Texas Bill of Rights both say the people keep rights beyond the ones written down. {{c:us-const-9a,tx-const-1-29}}",
+  "Privacy is one of the oldest. In 1762 the King's men broke into a London writer's home and hauled off his papers. The court ruled that \"every invasion of private property, be it ever so minute, is a trespass.\" The Founders knew that case well. {{c:entick-1765}}",
+  "Free-market thinkers in the tradition of Ludwig von Mises start in the same place: you own yourself, so your papers and your comings and goings are yours. Government has no powers of its own. It only has what free people could hand it. {{c:mises-free-market-2000,bastiat-law}}",
+  "Here is a simple test. Could your neighbor follow your car everywhere, snap a picture at every corner, and keep a file on you? We would call that stalking. If no citizen has that right, no citizen can hand it to the government. A badge does not create a right nobody has.",
 ];
 
 export const PATTERN = [
-  "A plate camera takes a picture of every car that drives by. It reads the plate, notes the time and place, and saves it all. If the plate is on a list, like a stolen car or an Amber Alert, officers get an alert. Every other car gets saved too, so it can be searched later. Flock recommends keeping records 7 days. Axon keeps them 30 days by default, with no limit. {{c:npr-2026-02-17,brennan-alpr,aclu-2026-08-25-axon}}",
-  "One photo of your car does not say much. Hundreds of them say a lot: where you sleep, where you work, where you go to church, which doctor you see, who you visit, and when you get home. Intelligence agencies have a name for this. They call it a pattern of life.",
-  "This is not a guess. In Norfolk, Virginia, the city's cameras photographed a retired Navy veteran's car 475 times in four months, and another resident's car 325 times. Neither one was suspected of anything. {{c:courthouse-norfolk-2026}}",
-  "The Supreme Court has noticed. Justice Sonia Sotomayor wrote that tracking a car can reveal a person's \"familial, political, professional, religious, and sexual associations.\" She also warned that just knowing the government may be watching makes people more careful about what they say and who they meet. {{c:scotus-jones}}",
-  "Here is another way to see it. Imagine the police recorded every phone call in San Angelo and kept the tapes, just in case a crime came up later. Nobody would call that good police work. Plate cameras do to where we go what a wiretap does to what we say. They record everybody so a few people can be flagged later.",
-  "And the records get misused. When all it takes to search is typing a reason into a box, people find other reasons. A review of more than 12 million Flock searches found police running searches tied to protests. In Texas, deputies searched for a woman who had an abortion, according to 404 Media. In other states, officers have used these systems to keep tabs on people for personal reasons. {{c:eff-2025-11-protests,404media-2025-05-29,mises-mcmaken-2026-09-01}}",
-  "The records do not stay in town, either. Flock says it has more than 120,000 cameras and more than 6,000 agencies sharing data. In one Utah county, ten cameras were searched more than five million times since 2022, almost all by agencies from other states. {{c:investigatetv-2026-11-09,mises-mcmaken-2026-09-01}}",
+  "A plate camera photographs every car that drives by. It reads the plate, notes the time and place, and saves it. If the plate is on a list, like a stolen car or an Amber Alert, officers get an alert. Every other car is saved too, to be searched later. Flock recommends keeping records 7 days. Axon keeps them 30 days by default, with no limit. {{c:npr-2026-02-17,brennan-alpr,aclu-2026-08-25-axon}}",
+  "One photo of your car says little. Hundreds of them show where you sleep, work, and worship, which doctor you see, who you visit, and when you get home. Intelligence agencies call this a pattern of life. In Norfolk, Virginia, the city's cameras photographed one retired Navy veteran's car 475 times in four months. He was not suspected of anything. {{c:courthouse-norfolk-2026}}",
+  "Justice Sonia Sotomayor warned that tracking a car can reveal a person's \"familial, political, professional, religious, and sexual associations,\" and that knowing the government may be watching makes people careful about what they say and who they meet. {{c:scotus-jones}}",
+  "Imagine the police recorded every phone call in San Angelo and kept the tapes in case a crime came up later. Nobody would call that good police work. Plate cameras do to where we go what a wiretap does to what we say. They record everybody so a few can be flagged later.",
+  "And the records get misused, and they travel. A review of more than 12 million Flock searches found police running searches tied to protests. In Texas, deputies searched for a woman who had an abortion, according to 404 Media. Flock says more than 6,000 agencies share data on its network. {{c:eff-2025-11-protests,404media-2025-05-29,investigatetv-2026-11-09}}",
 ];
 
-export const FOURTH_LEAD = "Here is the Fourth Amendment, word for word:";
+export const FOURTH_LEAD = "The Fourth Amendment, word for word:";
 export const FOURTH_TEXT =
   "The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated, and no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.";
 
 export const GENERAL_WARRANT = [
-  "The Founders wrote it because of something called a general warrant. It let British officers search anyone, anywhere, without naming a suspect or a crime. In 1761 a Boston lawyer named James Otis called it \"the worst instrument of arbitrary power.\" A young John Adams was in the room. He later said that was the moment American independence was born. {{c:otis-1761,americanheritage-otis}}",
-  "The problem with a general warrant was not that it caught guilty people. It was that it searched everyone, hoping something would turn up. The Fourth Amendment fixed that. Before the government searches, it needs a good reason, sworn under oath, that names who and what. Suspicion first. Then the search.",
-  "A plate camera network flips that around. It records everyone first and looks for a reason later. That is a general warrant, just digital. I believe recording and searching everyone's movements without a warrant is spying on innocent Americans, and that the Fourth Amendment, as the Founders meant it, does not allow it.",
-  "Real police work starts with evidence and follows it to a person. Mass surveillance starts with everyone and hopes to find evidence later. {{c:napolitano-2026-08-18}}",
+  "The Founders wrote it because of the general warrant, which let British officers search anyone, anywhere, without naming a suspect or a crime. In 1761 a Boston lawyer, James Otis, called it \"the worst instrument of arbitrary power.\" A young John Adams was in the room. He later said that was the moment American independence was born. {{c:otis-1761,americanheritage-otis}}",
+  "The problem was never that it caught the guilty. It searched everyone, hoping something would turn up. The Fourth Amendment fixed that: suspicion first, sworn before a judge, naming who and what. Then the search.",
+  "A plate camera network flips that around. It records everyone first and looks for a reason later. That is a general warrant, just digital. I believe recording and searching everyone's movements without a warrant is spying on innocent Americans, and that the Fourth Amendment, as the Founders meant it, does not allow it. {{c:napolitano-2026-08-18}}",
 ];
 
 export const COURTS_INTRO = [
-  "The courts have been slow, but they keep moving in the same direction. It started with the telephone.",
-  "In 1928 the Supreme Court said tapping a phone line was not a search, because officers never went inside the house. Justice Louis Brandeis disagreed. He wrote that the Founders gave us \"the right to be let alone,\" and he warned that technology would someday let the government read our papers without ever opening a drawer. {{c:scotus-olmstead}}",
-  "In 1967 the Court changed its mind. It said the Fourth Amendment \"protects people, not places,\" and that what you try to keep private can be protected even out in public. {{c:scotus-katz}}",
-  "It took 39 years for the Court to admit that tapping a phone is a search. We should not have to wait that long on plate cameras.",
+  "In 1928 the Supreme Court said tapping a phone line was not a search, because officers never went inside the house. Justice Louis Brandeis disagreed. The Founders, he wrote, gave us \"the right to be let alone.\" {{c:scotus-olmstead}}",
+  "In 1967 the Court changed its mind. The Fourth Amendment \"protects people, not places,\" it said, and what you keep private can be protected even in public. It took 39 years to admit that tapping a phone is a search. We should not have to wait that long on plate cameras. {{c:scotus-katz}}",
 ];
 
 export const COURTS_AFTER = [
@@ -63,32 +57,17 @@ export const COURTS_AFTER = [
 ];
 
 export const VOICES = [
-  "This is not a left or right issue. People across the spectrum are saying the same thing.",
-  "Rep. Thomas Massie, a Kentucky Republican, filed a bill in September 2026 to stop federal money from paying for plate camera systems. He calls the cameras an invasion of privacy. He and Rep. Lauren Boebert also filed a bill aimed at warrantless government surveillance, plate readers included. {{c:burlison-2026-09-03,spectrum-2026-09-03,spectrum-2026-04-24}}",
-  "Ron Paul spent years in Congress fighting government spying without warrants. Writers at the Mises Institute warn that these networks make tracking cheap and share the data across the country. {{c:ronpaul-2008-fisa,mises-mcmaken-2026-09-01,mises-okeeffe-2026-08-19}}",
-  "The Institute for Justice, a public interest law firm, is suing Norfolk, Virginia, over its cameras. {{c:ij-2024-10-21,courthouse-norfolk-2026}}",
-  "On the left, the ACLU and the Electronic Frontier Foundation have tracked how these systems get used and shared. EFF and other civil liberties groups want a warrant required too. {{c:aclu-2026-08-25-axon,eff-2025-11-protests}}",
-  "And in Austin, lawmakers from both parties have filed bills for 2027, from requiring a warrant to banning the cameras outright. {{c:tpr-2027-bills}}",
+  "This is not a left or right issue. Rep. Thomas Massie, a Kentucky Republican, filed a bill in September 2026 to stop federal money from paying for plate camera systems, calling them an invasion of privacy. {{c:burlison-2026-09-03,spectrum-2026-09-03}}",
+  "Ron Paul spent years in Congress fighting government spying without warrants, and writers at the Mises Institute warn that these networks make tracking cheap. On the left, the ACLU and the Electronic Frontier Foundation have tracked how the systems are used and want a warrant required too. {{c:ronpaul-2008-fisa,mises-mcmaken-2026-09-01,eff-2025-11-protests}}",
+  "The Institute for Justice is suing Norfolk, Virginia, over its cameras. And in Austin, lawmakers from both parties have filed bills for 2027, from requiring a warrant to banning the cameras outright. {{c:ij-2024-10-21,tpr-2027-bills}}",
 ];
 
 export const OBJECTIONS_TITLE = "Fair questions";
 export const OBJECTIONS: Array<{ q: string; a: string }> = [
-  {
-    q: "\"It is all out in public.\"",
-    a: "So was the phone booth in the 1967 case, and the Court still protected the call. An officer seeing your car on the street is not a search. A saved, searchable record of every trip you take is different. The Supreme Court said as much in 2018 about cell phone location records, because those records are kept on everyone. {{c:scotus-katz,scotus-carpenter}}",
-  },
-  {
-    q: "\"If you have done nothing wrong, you have nothing to hide.\"",
-    a: "The Fourth Amendment was written to protect innocent people. In a free country, you do not have to prove you are innocent to be left alone. The government has to have a reason to look.",
-  },
-  {
-    q: "\"It catches car thieves and finds missing kids.\"",
-    a: "That is the best argument, and it deserves a straight answer. The research is mixed. The Manhattan Institute points to a study that found 11% less car theft where Flock was used. The Institute for Justice says that study cannot prove the cameras caused it. {{c:mi-2026-09-22,ij-2026-09-17}} Either way, you do not need to save everyone's trips to catch a stolen car. A camera can check plates against a list of stolen cars and Amber Alerts and throw away the rest. That is exactly what I propose.",
-  },
-  {
-    q: "\"Officers need good tools.\"",
-    a: "I agree. Body cameras protect residents and officers. A Taser gives an officer an option short of a gun. A drone sent to a 911 call shows officers what they are walking into. The line is not old tools versus new ones. It is looking into a suspect versus watching everybody.",
-  },
+  { q: "\"It is all out in public.\"", a: "So was the phone booth in 1967, and the Court still protected the call. An officer seeing your car is not a search. A saved, searchable record of every trip you take is. The Supreme Court said as much in 2018 about cell phone location records, because they are kept on everyone. {{c:scotus-katz,scotus-carpenter}}" },
+  { q: "\"If you have done nothing wrong, you have nothing to hide.\"", a: "The Fourth Amendment was written to protect innocent people. In a free country you do not have to prove your innocence to be left alone. The government needs a reason to look." },
+  { q: "\"It catches car thieves and finds missing kids.\"", a: "The research is mixed: one study found 11% less car theft where Flock was used, and critics say it cannot prove the cameras caused it. {{c:mi-2026-09-22,ij-2026-09-17}} Either way, catching a stolen car does not require saving everyone's trips. A camera can check plates against stolen cars and Amber Alerts and throw away the rest. That is what I propose." },
+  { q: "\"Officers need good tools.\"", a: "I agree. Body cameras, Tasers, and a drone sent to a 911 call all help. The line is not old tools versus new ones. It is looking into a suspect versus watching everybody." },
 ];
 
 export const PART_TWO_TITLE = "The cameras in San Angelo";

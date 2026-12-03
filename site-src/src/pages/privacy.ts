@@ -88,7 +88,7 @@ export function privacyPage(ctx: Ctx): string {
     ${plan}
     ${prose(ctx, STANCE_AFTER)}
     <h3 class="sub-h">Working with SAPD</h3>
-    ${prose(ctx, [...SAPD_CALLOUT.paras, ...SAPD_MEETINGS])}
+    ${prose(ctx, [SAPD_CALLOUT.paras[0], SAPD_MEETINGS[0], SAPD_MEETINGS[1], SAPD_CALLOUT.paras[1]])}
     <p class="note">${SAPD_CALLOUT.note} The rest is my own account of the meetings. I build AI systems and am helping SAPD decide how to choose a local company to build this system. ${anchorLink(ctx, "about", "disclosure", "Read the disclosure")}</p>`;
 
   // Police technology spending. Per-year figures are our arithmetic from the contract totals and payment schedules.

@@ -1515,3 +1515,4 @@ html.menu-open, html.menu-open body { overflow: hidden; }
 .objs { display: flex; flex-direction: column; gap: 22px; max-width: 68ch; }
 .obj h3 { font-size: 19px; }
 .obj p { margin-top: 6px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.tl li.next { background: none; color: inherit; }

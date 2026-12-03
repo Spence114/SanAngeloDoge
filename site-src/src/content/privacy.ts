@@ -54,11 +54,6 @@ export const PV_FACTS: Fact[] = [
     cite: ["cc-agenda-2025-10-07", "cc-minutes-2025-10-07", "cc-packet-2025-10-07", "sal-2026-11-20-axon"],
   },
   {
-    k: "State highways",
-    v: "In 2025 a multiple use agreement with TxDOT let Flock cameras go on state right-of-way inside city limits. Since then, Gov. Greg Abbott has told TxDOT to stop approving new plate readers on state right-of-way.",
-    cite: ["cc-agenda-2025-10-07", "tpr-2027-bills"],
-  },
-  {
     k: "Stated purpose",
     v: "In 2025, combating motor vehicle theft, according to the City's packet. Police Chief Travis Griffith said the plate readers would help with Amber Alerts and give officers in the field real-time information, and that a drone could give a bird's eye view of a major crime in about 45 seconds.",
     cite: ["cc-packet-2025-10-07", "cvh-2025-10-07"],
@@ -67,11 +62,6 @@ export const PV_FACTS: Fact[] = [
     k: "Public dashboards",
     v: `SAPD links a ${L(S.flockPortal, "license plate reader transparency portal")} and a ${L(S.droneDashboard, "drone flight dashboard")} from its Transparency and Accountability page. Both are Flock pages.`,
     cite: ["sapd-transparency"],
-  },
-  {
-    k: "Drone training",
-    v: "The Mar 17, 2026 council agenda included accepting donated funds from Skyline Aviation Inc. for training and certification in the police drone program. No amount was listed.",
-    cite: ["cc-agenda-2026-03-17"],
   },
 ];
 
@@ -112,14 +102,14 @@ export const CONSTITUTION_INTRO = [
 ];
 
 export const COURTS: TimelineItem[] = [
-  { d: "1983", e: "<b>United States v. Knotts.</b> Following a car on public roads with a radio beeper was not a search: \"A person travelling in an automobile on public thoroughfares has no reasonable expectation of privacy in his movements from one place to another.\" The Court left open whether \"dragnet type law enforcement practices\" would call for different rules. Courts upholding plate cameras still lean on this case. {{c:scotus-knotts,norfolk-appeal}}" },
-  { d: "2012", e: "<b>United States v. Jones.</b> Attaching a GPS tracker to a car and following it for 28 days was a search. Justice Alito, writing for four justices, said \"longer term GPS monitoring in investigations of most offenses impinges on expectations of privacy.\" {{c:scotus-jones}}" },
-  { d: "2018", e: "<b>Carpenter v. United States.</b> Getting a person's historical cell phone location records was a search, and police needed a warrant. The Court said people have \"a reasonable expectation of privacy in the whole of their physical movements,\" that seven days of records was enough to count, and that because the records are kept on everyone, \"this newfound tracking capacity runs against everyone.\" {{c:scotus-carpenter}}" },
-  { d: "2020", e: "<b>Commonwealth v. McCarthy</b> (Massachusetts high court). Four plate cameras at the ends of two bridges were not a search. But \"with enough cameras in enough locations,\" the court said, the location history from a plate reader system \"would constitute a search.\" {{c:mass-mccarthy}}" },
-  { d: "Jan 2026", e: "<b>Schmidt v. City of Norfolk</b> (federal court, Virginia). A judge upheld Norfolk's Flock network, finding it did not invade a reasonable expectation of privacy because the cameras do not capture the whole of a person's movements. The residents appealed; the case was pending at the Fourth Circuit as of June 2026. {{c:norfolk-district,norfolk-appeal,ij-2024-10-21}}" },
-  { d: "Mar 2026", e: "<b>United States v. Porter</b> (Fifth Circuit). Police used plate reader data to find the car of a man wanted on a warrant. The court held that using the data to locate the vehicle was not a Fourth Amendment search. The Fifth Circuit's rulings govern federal courts in Texas. Porter has asked the Supreme Court to review the case. {{c:ca5-porter-2026,tpr-2027-bills}}" },
-  { d: "Jun 2026", e: "<b>Chatrie v. United States.</b> The Supreme Court ruled 6-3 that getting a person's phone location records from Google was a search, even for a short window: \"It does not matter if the time period scrutinized was only two hours.\" The case is about phone data, not cameras, but it rejects the idea that a small slice of a large location database is not a search. {{c:scotus-chatrie}}" },
-  { d: "Oct 2026", e: "<b>United States v. Kyle</b> (federal court, Oklahoma). Judge Sara Hill held that a deputy's warrantless search of a driver's plate reader history violated the Fourth Amendment, calling it \"a type of indiscriminate mass surveillance.\" The ruling does not bind other courts, and Flock says it expects an appeal. {{c:404media-2026-10-02}}" },
+  { d: "1983", e: "<b>United States v. Knotts.</b> Following a car on public roads with a radio beeper was not a search. The Court left open whether \"dragnet type law enforcement practices\" would call for different rules. {{c:scotus-knotts}}" },
+  { d: "2012", e: "<b>United States v. Jones.</b> Putting a GPS tracker on a car and following it for 28 days was a search. {{c:scotus-jones}}" },
+  { d: "2018", e: "<b>Carpenter v. United States.</b> Police need a warrant to get a person's cell phone location history, even seven days of it, because \"this newfound tracking capacity runs against everyone.\" {{c:scotus-carpenter}}" },
+  { d: "2020", e: "<b>Commonwealth v. McCarthy</b> (Massachusetts). Four plate cameras at two bridges were not a search, but \"with enough cameras in enough locations,\" a plate reader system \"would constitute a search.\" {{c:mass-mccarthy}}" },
+  { d: "Jan 2026", e: "<b>Schmidt v. City of Norfolk</b> (Virginia). A federal judge upheld Norfolk's Flock network. The residents appealed. {{c:norfolk-district,norfolk-appeal}}" },
+  { d: "Mar 2026", e: "<b>United States v. Porter</b> (Fifth Circuit, which covers Texas). Using plate reader data to find a wanted man's car was not a search. Porter has asked the Supreme Court to review it. {{c:ca5-porter-2026,tpr-2027-bills}}" },
+  { d: "Jun 2026", e: "<b>Chatrie v. United States.</b> The Supreme Court ruled 6-3 that getting a person's Google location records was a search, even for two hours. It is about phones, not cameras. {{c:scotus-chatrie}}" },
+  { d: "Oct 2026", e: "<b>United States v. Kyle</b> (Oklahoma). A federal judge held a deputy's warrantless search of a driver's plate reader history unconstitutional, calling it \"a type of indiscriminate mass surveillance.\" Flock says it expects an appeal. {{c:404media-2026-10-02}}" },
 ];
 
 /** SAPD technology contracts in order. */
@@ -157,8 +147,6 @@ export const LOCAL_PLAN: Array<{ k: string; v: string }> = [
 
 export const STANCE_AFTER = [
   "<span class=\"unv\">A local agency has already demonstrated a working prototype.</span> Building it locally means the police department owns the system outright, stops paying recurring fees, and keeps control of our data. Today the City rents its plate cameras by subscription: from Flock, and from 2027 from Axon. {{c:cc-packet-2025-10-07,cc-packet-2026-11-17}}",
-  "I believe San Angelo would be one of the first cities in the world to run plate cameras this way. That is a story worth telling about our city.",
-  "Technology should protect and serve our officers. To do that, the City has to own these assets. West Texas was built by self-sufficient people who kept control of what they depended on, and our public safety tools should be no different.",
   "<strong>Timing.</strong> The Flock agreement ends in February 2027, and the Axon contract runs through December 2034. A local system would take about a year to build and test. I hope the City will plan for one now, so it is ready before the next decision on plate cameras. {{c:cc-packet-2026-11-17}}",
 ];
 
