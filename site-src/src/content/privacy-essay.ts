@@ -14,7 +14,7 @@ export const PRINCIPLES: Array<{ k: string; v: string; id: string }> = [
   { k: "Where you go says who you are.", v: "A few weeks of plate photos can show your home, your church, your doctor, and your friends.", id: "pattern" },
   { k: "Watching everyone is not policing.", v: "The Fourth Amendment was written to stop searching everyone in the hope of catching someone.", id: "general-warrant" },
   { k: "Get a warrant.", v: "Search the records for a real suspect with a judge's approval, or for an active alert. That is all.", id: "constitution" },
-  { k: "Keep it local.", v: "If San Angelo uses plate cameras, the City should own them, keep the data here, and answer for every search.", id: "stand" },
+  { k: "Keep it local.", v: "If San Angelo uses plate cameras, the City should own them and keep the data here. A search takes a warrant or an APB, and every search is logged.", id: "stand" },
 ];
 
 export const PART_ONE_TITLE = "Why it matters";

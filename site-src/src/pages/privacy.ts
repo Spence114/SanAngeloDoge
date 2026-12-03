@@ -54,7 +54,7 @@ function partHead(n: string, title: string, note: string): string {
 }
 
 export function privacyPage(ctx: Ctx): string {
-  const sapdNote = () => `<div class="aside-box sapd sapd-note"><h3>${SAPD_NOTE.title}</h3>${SAPD_NOTE.paras.map((p) => `<p>${p}</p>`).join("")}<p class="note">My own account of these meetings. I build AI systems and am helping SAPD decide how to choose a local company to build a City-owned system. ${anchorLink(ctx, "about", "disclosure", "Read the disclosure")}</p></div>`;
+  const sapdNote = () => `<div class="aside-box sapd sapd-note"><h3>${SAPD_NOTE.title}</h3>${SAPD_NOTE.paras.map((p) => `<p>${p}</p>`).join("")}<p class="note">My own account of these meetings.</p></div>`;
 
   const principles = () => `<ol class="principles">${PRINCIPLES.map(
     (p, i) => `<li><span class="pr-n mono">${i + 1}</span><p>${anchorLink(ctx, "privacy", p.id, `<b>${p.k}</b>`)} ${p.v}</p></li>`,
