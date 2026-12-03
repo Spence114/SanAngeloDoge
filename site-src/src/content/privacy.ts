@@ -24,7 +24,7 @@ export const PV_LEDE =
 
 /** Short statement shown near the top of the page, linking to the full position. */
 export const PV_STANCE_SHORT =
-  "Our view: privacy is a human right. We support plate cameras that the City owns outright, kept on a local network cut off from the internet, and searched only for an APB or a warrant. We also propose a Technology Bill of Rights for the City and County.";
+  "My view: privacy is a human right. I support plate cameras that the City owns outright, kept on a local network cut off from the internet, and searched only for an APB or a warrant. I also propose a Technology Bill of Rights for the City and County.";
 
 export const PV_FACTS: Fact[] = [
   {
@@ -46,7 +46,7 @@ export const PV_FACTS: Fact[] = [
     k: "Plate cameras",
     v: "The 20 Axon pole cameras replace SAPD's Flock cameras. Patrol cars also read plates; the 2024 Axon renewal added plate readers to all patrol cars.",
     cite: ["cc-packet-2026-11-17", "cc-packet-2024-08-19"],
-    src: "SAPD told us on Nov 30, 2026 that it is going from 33 plate cameras to 20.",
+    src: "SAPD told me on Nov 30, 2026 that it is going from 33 plate cameras to 20.",
   },
   {
     k: "Flock contract (2025)",
@@ -100,7 +100,7 @@ export const CRITICS = [
 export const EVIDENCE = {
   pro: "The Manhattan Institute says the best available evidence shows plate readers help reduce crime. It cites a University of South Carolina study that found an 11% drop in car theft where Flock was adopted, and it favors regulation over bans. {{c:mi-2026-09-22}}",
   con: "The Institute for Justice says that study cannot show the cameras caused the drop. Theft trends were already moving before the cameras went up, and the 11% figure appears only when results are weighted toward agencies with more thefts. Averaged across agencies, the change was not statistically significant. {{c:ij-2026-09-17}}",
-  ours: "<strong>Our suggestion.</strong> The best evidence for San Angelo would be San Angelo's own. SAPD could publish plate reader results each quarter: alerts, stolen cars recovered, and warrants served.",
+  ours: "<strong>My suggestion.</strong> The best evidence for San Angelo would be San Angelo's own. SAPD could publish plate reader results each quarter: alerts, stolen cars recovered, and warrants served.",
 };
 
 export const FLOCK_RESPONSE =
@@ -144,8 +144,8 @@ export const CONSTITUTION_NOTE = "General information about court rulings, not l
 export const STANCE = [
   "<strong>Privacy is a human right.</strong> The Universal Declaration of Human Rights says \"no one shall be subjected to arbitrary interference with his privacy,\" and the Fourth Amendment and the Texas Constitution protect it here. The best systems catch car thieves and find missing children without keeping a searchable record of where everyone else drives. {{c:udhr-12,us-const-4a,tx-const-1-9}}",
   "<strong>Protecting the Fourth Amendment matters most when the technology is new.</strong> The courts are still deciding where plate cameras fall, and the trend favors privacy. San Angelo can lead on this instead of waiting for a ruling. {{c:scotus-carpenter,scotus-chatrie,mass-mccarthy}}",
-  "<strong>We support localizing plate cameras.</strong> Keep the cameras, but bring the system home: owned by the City, run on a closed local network, and opened only when there is cause.",
-  "<strong>Keep our police local.</strong> We mean local control of the systems: equipment the City owns and data kept here, not cloud contracts on a vendor's national network. When a department's video, plate reads, and reports sit on a company's network that can be shared with agencies across the country, decisions that belong to San Angelo move to the vendor and to that network. In our view that nationalizes, and in time globalizes, the police force without any legislature voting on it.",
+  "<strong>I support localizing plate cameras.</strong> Keep the cameras, but bring the system home: owned by the City, run on a closed local network, and opened only when there is cause.",
+  "<strong>Keep our police local.</strong> I mean local control of the systems: equipment the City owns and data kept here, not cloud contracts on a vendor's national network. When a department's video, plate reads, and reports sit on a company's network that can be shared with agencies across the country, decisions that belong to San Angelo move to the vendor and to that network. In my view that nationalizes, and in time globalizes, the police force without any legislature voting on it.",
 ];
 
 export const LOCAL_PLAN: Array<{ k: string; v: string }> = [
@@ -157,9 +157,9 @@ export const LOCAL_PLAN: Array<{ k: string; v: string }> = [
 
 export const STANCE_AFTER = [
   "<span class=\"unv\">A local agency has already demonstrated a working prototype.</span> Building it locally means the police department owns the system outright, stops paying recurring fees, and keeps control of our data. Today the City rents its plate cameras by subscription: from Flock, and from 2027 from Axon. {{c:cc-packet-2025-10-07,cc-packet-2026-11-17}}",
-  "We believe San Angelo would be one of the first cities in the world to run plate cameras this way. That is a story worth telling about our city.",
+  "I believe San Angelo would be one of the first cities in the world to run plate cameras this way. That is a story worth telling about our city.",
   "Technology should protect and serve our officers. To do that, the City has to own these assets. West Texas was built by self-sufficient people who kept control of what they depended on, and our public safety tools should be no different.",
-  "<strong>Timing.</strong> The Flock agreement ends in February 2027, and the Axon contract runs through December 2034. A local system would take about a year to build and test. We hope the City will plan for one now, so it is ready before the next decision on plate cameras. {{c:cc-packet-2026-11-17}}",
+  "<strong>Timing.</strong> The Flock agreement ends in February 2027, and the Axon contract runs through December 2034. A local system would take about a year to build and test. I hope the City will plan for one now, so it is ready before the next decision on plate cameras. {{c:cc-packet-2026-11-17}}",
 ];
 
 /** Our proposal: rights the City Council and Commissioners Court would adopt. Opinion, not law. */
@@ -173,7 +173,7 @@ export interface RightsGroup {
 
 /** Preface shown above the rights. Our opinion, labeled as a proposal. */
 export const RIGHTS_PREFACE = [
-  "Technology can make San Angelo safer. A drone can reach a scene before an officer does. A camera can find a stolen car or a missing child. A robot can go through a door so a person does not have to. Officers and city workers are hard to hire and expensive to keep, and good tools let a small force cover a growing city. We support that.",
+  "Technology can make San Angelo safer. A drone can reach a scene before an officer does. A camera can find a stolen car or a missing child. A robot can go through a door so a person does not have to. Officers and city workers are hard to hire and expensive to keep, and good tools let a small force cover a growing city. I support that.",
   "But a tool that protects an officer must never cost a citizen a right. The Constitution does not shrink because the equipment got better. Every tool the City or County buys should leave residents as free as they were before it arrived.",
   "So the rule is simple. Government may use technology to do what it could already lawfully do, faster and safer. It may not use technology to do what the Constitution forbids it to do by hand. Where a warrant is required, a warrant is still required, whether the search is made by an officer, a camera, a drone, or a computer. With a warrant from a judge, police can use these tools. Without one, they cannot turn them on residents.",
   "A few lines hold no matter what: no robot uses lethal force, no software predicts who will commit a crime, no machine makes decisions about people, and no one sells residents' data. No warrant changes those.",
@@ -184,8 +184,8 @@ export const RIGHTS_PREFACE = [
 export const SAPD_CALLOUT = {
   title: "Working with SAPD",
   paras: [
-    "San Angelo's Police Chief and the department's technology team have heard these concerns and are working with us to find the best solutions. We talk regularly, and they are trying to do right by residents. SAPD has ended its Flock license plate reader service and moved to Axon, cutting the number of plate cameras from 33 to 20, and is revisiting its contracts and agreements.",
-    "We are lucky to have them, and we are eager to work with them to make San Angelo a leader in privacy and security.",
+    "San Angelo's Police Chief and the department's technology team have heard these concerns and are working with me to find the best solutions. We talk regularly, and they are trying to do right by residents. SAPD has ended its Flock license plate reader service and moved to Axon, cutting the number of plate cameras from 33 to 20, and is revisiting its contracts and agreements.",
+    "San Angelo is lucky to have them, and I am eager to work with them to make San Angelo a leader in privacy and security.",
   ],
   note: "Confirmed with SAPD, Nov 30, 2026.",
 };
@@ -205,7 +205,7 @@ export const RIGHTS_TEN: Array<{ k: string; v: string }> = [
 ];
 
 export const RIGHTS_INTRO =
-  "We propose that the City Council, the Commissioners Court, and the San Angelo ISD board each adopt these 34 rights. Each one comes with a short note on what it means.";
+  "I propose that the City Council, the Commissioners Court, and the San Angelo ISD board each adopt these 34 rights. Each one comes with a short note on what it means.";
 
 export const RIGHTS: RightsGroup[] = [
   {
@@ -437,7 +437,7 @@ export const RIGHTS: RightsGroup[] = [
 ];
 
 export const RIGHTS_AFTER =
-  "We ask San Angelo ISD to adopt the same rules for student data, school devices, and school cameras.";
+  "I ask San Angelo ISD to adopt the same rules for student data, school devices, and school cameras.";
 
 export const RIGHTS_NOTE =
   "A proposal, not law. Each right would need a vote of the City Council, the Commissioners Court, or the school board. State law may limit how some can be written, especially rules about artificial intelligence, so a lawyer should word them before a vote.";
@@ -470,16 +470,16 @@ export function leaderMailto(pageUrl: string): string {
 
 /** The author's own account of meetings with SAPD; a disclosure, shown inside the opinion section. */
 export const SAPD_MEETINGS = [
-  "Since 2024, Spencer Matthews, who writes this site, has met multiple times with the San Angelo Police Department about these cameras: with the Police Chief's office, the assistant police chief, and the department's technology team.",
-  "They care about privacy as much as we do. Every one of those conversations has been about the same goal: a system that keeps residents safe and protects their rights.",
-  "We think highly of them. They are working to put ideas like these into practice and to lead San Angelo toward a human-centered future, while keeping officers safe and the city ready for any emergency it may face.",
+  "I am Spencer Matthews, and I write this site. Since 2024 I have met multiple times with the San Angelo Police Department about these cameras: with the Police Chief's office, the assistant police chief, and the department's technology team.",
+  "They care about privacy as much as I do. Every one of those conversations has been about the same goal: a system that keeps residents safe and protects their rights.",
+  "I think highly of them. They are working to put ideas like these into practice and to lead San Angelo toward a human-centered future, while keeping officers safe and the city ready for any emergency it may face.",
 ];
 
 export const PV_QUESTIONS: OpenQuestion[] = [
   { q: "How many days will plate records be kept under Axon?", why: "Axon's default is 30 days, with no maximum. The department chooses." },
   { q: "Which agencies will be able to search San Angelo's plate records, and under what agreements?" },
   { q: "What happens to the Flock records and cameras when that contract ends in February 2027?" },
-  { q: "Will reports drafted with Draft One be labeled, and will the AI's first draft be kept?", why: "Draft One does not save its first draft. Our Bill of Rights asks that reports drafted with AI be labeled." },
+  { q: "Will reports drafted with Draft One be labeled, and will the AI's first draft be kept?", why: "Draft One does not save its first draft. The Bill of Rights on this page asks that reports drafted with AI be labeled." },
   { q: "If the expected grants for drones and plate readers do not come through, what will the City pay?", why: "The contract counts on $208,065 a year in grants, and the state has limited grant money for plate readers." },
   { q: "What written policy governs who may search, and for what reasons?" },
   { q: "How are search logs reviewed, and will SAPD publish plate reader results?" },
@@ -489,7 +489,7 @@ export const PV_QUESTIONS: OpenQuestion[] = [
 ];
 
 export const PV_QUESTIONS_NOTE =
-  "Questions residents ask about any plate camera system. SAPD's transparency portal answers some of them. As answers are published, we will post each one here with its source.";
+  "Questions residents ask about any plate camera system. SAPD's transparency portal answers some of them. As answers are published, I will post each one here with its source.";
 
 export const PV_TODO = [
   `<strong>Read SAPD's transparency portal</strong> for camera counts, retention, and sharing: ${L(S.flockPortal, "plate reader transparency portal")}.`,

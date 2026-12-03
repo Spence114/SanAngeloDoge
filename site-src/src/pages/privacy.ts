@@ -24,16 +24,22 @@ import {
   COURTS_AFTER,
   COURTS_INTRO,
   ESSAY_LEDE,
+  FOURTH_LEAD,
   FOURTH_TEXT,
   GENERAL_WARRANT,
   MAP_INTRO,
   NATURAL_RIGHT,
   OBJECTIONS,
+  OBJECTIONS_TITLE,
   PART_ONE_NOTE,
+  PART_ONE_TITLE,
   PART_THREE_NOTE,
+  PART_THREE_TITLE,
   PART_TWO_NOTE,
+  PART_TWO_TITLE,
   PATTERN,
   PRINCIPLES,
+  PRINCIPLES_TITLE,
   SPEND_INTRO,
   VOICES,
 } from "../content/privacy-essay.ts";
@@ -53,7 +59,7 @@ export function privacyPage(ctx: Ctx): string {
     (p, i) => `<li><span class="pr-n mono">${i + 1}</span><p>${anchorLink(ctx, "privacy", p.id, `<b>${p.k}</b>`)} ${p.v}</p></li>`,
   ).join("")}</ol>`;
 
-  const fourth = () => `${prose(ctx, ["The Fourth Amendment reads, in full:"])}
+  const fourth = () => `${prose(ctx, [FOURTH_LEAD])}
     <blockquote class="pq"><p>${FOURTH_TEXT}</p><cite>${rich(ctx, "U.S. Constitution, Amendment IV, ratified 1791 {{c:us-const-4a}}")}</cite></blockquote>
     ${prose(ctx, GENERAL_WARRANT)}`;
 
@@ -72,7 +78,7 @@ export function privacyPage(ctx: Ctx): string {
       <img src="/assets/maps/deflock-san-angelo.webp" width="1600" height="1210" loading="lazy" decoding="async" alt="Map of San Angelo with dots marking license plate reader cameras reported to DeFlock, clustered along the main roads and highways into town">
       <button type="button" class="btn ext-map-load">Load the live map</button>
     </div>
-    <figcaption>${rich(ctx, "Map: DeFlock, a crowdsourced map built from OpenStreetMap data (© OpenStreetMap contributors). Volunteers report each camera; we have not checked every location. Screenshot taken Dec 2, 2026. {{c:deflock-map}}")} The live map loads from maps.deflock.org only when you press the button. ${ext("https://deflock.org", "About DeFlock")} · ${ext(mapUrl, "Open the full map")}</figcaption>
+    <figcaption>${rich(ctx, "Map: DeFlock, a crowdsourced map built from OpenStreetMap data (© OpenStreetMap contributors). Volunteers report each camera; I have not checked every location. Screenshot taken Dec 2, 2026. {{c:deflock-map}}")} The live map loads from maps.deflock.org only when you press the button. ${ext("https://deflock.org", "About DeFlock")} · ${ext(mapUrl, "Open the full map")}</figcaption>
   </figure>`;
 
   const plan = `<ol class="lplan">${LOCAL_PLAN.map((x, i) => `<li><span class="lp-n mono">${i + 1}</span><h3>${x.k}</h3><p>${x.v}</p></li>`).join("")}</ol>`;
@@ -83,7 +89,7 @@ export function privacyPage(ctx: Ctx): string {
     ${prose(ctx, STANCE_AFTER)}
     <h3 class="sub-h">Working with SAPD</h3>
     ${prose(ctx, [...SAPD_CALLOUT.paras, ...SAPD_MEETINGS])}
-    <p class="note">${SAPD_CALLOUT.note} The rest is the author's own account of the meetings. Spencer builds AI systems and is helping SAPD decide how to choose a local company to build this system. ${anchorLink(ctx, "about", "disclosure", "Read the disclosure")}</p>`;
+    <p class="note">${SAPD_CALLOUT.note} The rest is my own account of the meetings. I build AI systems and am helping SAPD decide how to choose a local company to build this system. ${anchorLink(ctx, "about", "disclosure", "Read the disclosure")}</p>`;
 
   // Police technology spending. Per-year figures are our arithmetic from the contract totals and payment schedules.
   const axonChart = hbars({
@@ -114,7 +120,7 @@ export function privacyPage(ctx: Ctx): string {
   const county = () => prose(ctx, [
     "In the year ended Sept 30, 2025, Tom Green County paid Axon $120,997 in nine payments, recorded as equipment. The check register does not name the office that received it. {{c:tgc-checkruns-fy2025}}",
     "In August 2026 the Commissioners Court voted 4 to 1 to accept part of a $127,762 state grant for a vehicle theft investigator and to strip out the money for Flock cameras. The Sheriff's Office told the court it would install the cameras from its own budget. {{c:sal-2026-08-sheriff-flock}}",
-    "We have not yet found the County's Axon agreement, its term, or its yearly cost, so we cannot show the Sheriff's costs over time the way we can for SAPD. We will add them when we have the records. The same principles apply to the County as to the City.",
+    "I have not yet found the County's Axon agreement, its term, or its yearly cost, so we cannot show the Sheriff's costs over time the way I can for SAPD. I will add them when I have the records. The same principles apply to the County as to the City.",
   ]);
 
   let n = 0;
@@ -151,35 +157,35 @@ export function privacyPage(ctx: Ctx): string {
     meta: [`Updated ${SITE.updated}`],
   })}
 
-${section({ id: "principles", title: "Our position in five principles", body: principles() })}
+${section({ id: "principles", title: PRINCIPLES_TITLE, body: principles() })}
 
-${partHead("Part one", "The principle", PART_ONE_NOTE)}
+${partHead("Part one", PART_ONE_TITLE, PART_ONE_NOTE)}
 
-${section({ id: "natural-right", title: "Privacy is a natural right", body: prose(ctx, NATURAL_RIGHT) })}
+${section({ id: "natural-right", title: "Your privacy is yours", body: prose(ctx, NATURAL_RIGHT) })}
 
-${section({ id: "pattern", title: "Where you go is who you are", note: "How a plate camera network turns ordinary driving into a record of a life.", body: prose(ctx, PATTERN) })}
+${section({ id: "pattern", title: "Where you go says who you are", note: "How plate cameras turn ordinary driving into a record of your life.", body: prose(ctx, PATTERN) })}
 
-${section({ id: "general-warrant", title: "Recording everyone is a general warrant", note: "Why the Founders wrote the Fourth Amendment, and why it applies here.", body: fourth() })}
+${section({ id: "general-warrant", title: "Watching everyone is not policing", note: "Why the Founders wrote the Fourth Amendment, and why it still applies.", body: fourth() })}
 
-${section({ id: "constitution", title: "What the courts have said", note: "From the wiretap cases to plate cameras.", body: courts() })}
+${section({ id: "constitution", title: "What the courts have said", note: "From the first wiretap case to plate cameras.", body: courts() })}
 
 ${section({ id: "voices", title: "Who else is saying this", body: prose(ctx, VOICES) })}
 
-${section({ id: "objections", title: "The objections, answered", body: objections() })}
+${section({ id: "objections", title: OBJECTIONS_TITLE, body: objections() })}
 
-${partHead("Part two", "The cameras in San Angelo", PART_TWO_NOTE)}
+${partHead("Part two", PART_TWO_TITLE, PART_TWO_NOTE)}
 
 ${section({ id: "map", title: "Where the cameras are", body: map() })}
 
-${section({ id: "stand", title: "Build it here, own it here", note: "Our proposal for a City-owned system, kept local.", body: build() })}
+${section({ id: "stand", title: "Build it here, own it here", note: "My proposal for a City-owned system, kept local.", body: build() })}
 
-${section({ id: "spending", title: "What SAPD spends, and how fast it is growing", note: "What the money buys and what SAPD pays Axon each year. Yearly figures are our arithmetic from the contracts.", body: spend() })}
+${section({ id: "spending", title: "What SAPD spends, and how fast it is growing", note: "What the money buys and what SAPD pays Axon each year. Yearly figures are my arithmetic from the contracts.", body: spend() })}
 
 ${section({ id: "county", title: "Tom Green County", note: "What we know so far about the Sheriff's Office.", body: county() })}
 
-${partHead("Part three", "What we propose", PART_THREE_NOTE)}
+${partHead("Part three", PART_THREE_TITLE, PART_THREE_NOTE)}
 
-${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "Our proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights() })}
+${section({ id: "rights", band: true, title: "A Technology Bill of Rights", note: "My proposal for the City, the County, and the school district: technology that helps officers without costing residents their rights.", body: rights() })}
 
 ${section({ id: "act", title: "What you can do", body: bullets(ctx, PV_TODO) })}
 
